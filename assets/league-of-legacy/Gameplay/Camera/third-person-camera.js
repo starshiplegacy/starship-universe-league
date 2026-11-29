@@ -19,6 +19,29 @@ export class ThirdPersonCamera {
       this.yaw -= event.movementX * 0.0025;
       this.pitch = THREE.MathUtils.clamp(this.pitch - event.movementY * 0.0018, -0.15, 0.8);
     };
+    this._touchPointerId = null;
+    this._lastTouch = null;
+    this._onTouchStart = event => {
+      if (event.pointerType !== "touch") return;
+      this._touchPointerId = event.pointerId;
+      this._lastTouch = {x:event.clientX,y:event.clientY};
+      this.canvas.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    };
+    this._onTouchMove = event => {
+      if (event.pointerType !== "touch" || event.pointerId !== this._touchPointerId || !this._lastTouch) return;
+      const dx = event.clientX - this._lastTouch.x;
+      const dy = event.clientY - this._lastTouch.y;
+      this.yaw -= dx * 0.006;
+      this.pitch = THREE.MathUtils.clamp(this.pitch - dy * 0.004, -0.15, 0.8);
+      this._lastTouch = {x:event.clientX,y:event.clientY};
+      event.preventDefault();
+    };
+    this._onTouchEnd = event => {
+      if (event.pointerId !== this._touchPointerId) return;
+      this._touchPointerId = null;
+      this._lastTouch = null;
+    };
     this._onWheel = event => {
       this.distance = THREE.MathUtils.clamp(this.distance + Math.sign(event.deltaY) * 0.7, this.minDistance, this.maxDistance);
     };
@@ -35,6 +58,10 @@ export class ThirdPersonCamera {
     this._onContext = event => event.preventDefault();
     window.addEventListener("mousemove", this._onMouseMove);
     this.canvas.addEventListener("wheel", this._onWheel, {passive:true});
+    this.canvas.addEventListener("pointerdown", this._onTouchStart, {passive:false});
+    this.canvas.addEventListener("pointermove", this._onTouchMove, {passive:false});
+    this.canvas.addEventListener("pointerup", this._onTouchEnd);
+    this.canvas.addEventListener("pointercancel", this._onTouchEnd);
     window.addEventListener("keydown", this._onKeyDown);
     this.canvas.addEventListener("contextmenu", this._onContext);
   }
@@ -80,6 +107,10 @@ export class ThirdPersonCamera {
     window.removeEventListener("mousemove", this._onMouseMove);
     window.removeEventListener("keydown", this._onKeyDown);
     this.canvas.removeEventListener("wheel", this._onWheel);
+    this.canvas.removeEventListener("pointerdown", this._onTouchStart);
+    this.canvas.removeEventListener("pointermove", this._onTouchMove);
+    this.canvas.removeEventListener("pointerup", this._onTouchEnd);
+    this.canvas.removeEventListener("pointercancel", this._onTouchEnd);
     this.canvas.removeEventListener("contextmenu", this._onContext);
   }
 }
