@@ -131,7 +131,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #rot{font:700 12px Lato,Arial,sans-serif;letter-spacing:.5px}
 img.ic[style*="left:822px"]{mix-blend-mode:lighten}
 .bkl{left:4px;top:68px;width:58px;text-align:center;font-size:7px;line-height:9px;word-break:break-all}
-</style></head><body>
+</style><style id="league-mobile-compat">button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#mobile-landscape{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at center,#172d48,#030811 78%);color:#f0e6d2;align-items:center;justify-content:center;text-align:center;padding:28px;font:16px Lato,Arial,sans-serif}#mobile-landscape .card{max-width:360px;border:1px solid #c8aa6e88;background:#07101dee;padding:28px;box-shadow:0 18px 60px #0009}#mobile-landscape strong{display:block;font:700 22px Cinzel,Georgia,serif;color:#e8d2a4;margin-bottom:12px}#mobile-landscape p{color:#c6d1e0;line-height:1.6;margin:0}@media(orientation:portrait) and (pointer:coarse){#mobile-landscape{display:flex}}</style></head><body>
 <div id="stage">
  <div id="top" class="abs"></div>
  <svg id="notch" class="abs" viewBox="0 0 28 14"><path d="M0 0L14 13L28 0" fill="#010a13" stroke="#785a28" stroke-width="2"/></svg>
@@ -574,4 +574,4 @@ document.getElementById('play')?.addEventListener('click', function(event){
 }, true);
 </script>
 
-</body></html>
+<div id="mobile-landscape" role="status"><div class="card"><strong>LEAGUE OF LEGACY</strong><p>Para disfrutar el menú y los selectores en el móvil, gira tu dispositivo a posición horizontal.</p><p style="margin-top:12px;font-size:12px">Compatible con controles táctiles en Android y iOS.</p></div></div></body></html>
