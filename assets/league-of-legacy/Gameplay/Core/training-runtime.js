@@ -142,6 +142,7 @@ window.addEventListener("keydown",event=>{
   if (key==="escape" && !startOverlay.hidden) return;
   if (key==="escape" && loaded) setPaused(true);
 });
+document.querySelectorAll("[data-action]").forEach(button=>{button.addEventListener("pointerdown",event=>{event.preventDefault();triggerAttack(button.dataset.action);});});
 document.querySelectorAll("[data-move]").forEach(button=>{
   const key=button.dataset.move;
   const down=event=>{event.preventDefault();player.setTouchKey(key,true)};
