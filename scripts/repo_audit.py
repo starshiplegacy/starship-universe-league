@@ -78,10 +78,10 @@ def static_audit():
     for ref, files in sorted(project_refs.items()):
         print(f"Supabase ref in source: {ref} ({', '.join(sorted(files))})")
 
-    character_dir = ROOT / "assets/league-of-legacy/characters"
+    character_dir = ROOT / "assets/Geffenite/characters"
     for filename in MODEL_FILES:
         if not (character_dir / filename).is_file():
-            errors.append(f"Missing model: assets/league-of-legacy/characters/{filename}")
+            errors.append(f"Missing model: assets/Geffenite/characters/{filename}")
 
     world_dir = ROOT / "assets/The-LyrieLife/Worlds"
     for relative_path in WORLD_PATHS:

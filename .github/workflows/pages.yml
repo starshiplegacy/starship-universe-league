@@ -41,7 +41,7 @@ jobs:
             --exclude='tools/' \
             --exclude='assets/**/Docs/' \
             --exclude='assets/**/docs/' \
-            --exclude='assets/league-of-legacy/Map/' \
+            --exclude='assets/Geffenite/Map/' \
             --exclude='assets/The-LyrieLife/Worlds/' \
             --exclude='*.md' \
             --exclude='*.txt' \
