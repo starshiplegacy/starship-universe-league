@@ -1,5 +1,5 @@
 /**
- * League Of Legacy — canonical game mode and map registry.
+ * GEFFENITE — canonical game mode and map registry.
  * Map assignment and rulesets are independent. This file does not claim that
  * collision, spawn points, navigation or match simulation are implemented.
  */

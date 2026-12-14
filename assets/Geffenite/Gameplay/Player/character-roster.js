@@ -1,4 +1,4 @@
-// Character-specific runtime configuration for League Of Legacy.
+// Character-specific runtime configuration for GEFFENITE.
 // Clip names are supplied by the project owner; existence in each GLB must be verified in-browser.
 export const CHARACTER_ROSTER = {
   charlotte: {
