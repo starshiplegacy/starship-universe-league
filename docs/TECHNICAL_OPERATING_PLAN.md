@@ -9,7 +9,7 @@
 |---|---|---|
 | Public/private web shell | Landing, navigation, auth entry points, account UI | GitHub |
 | The LyrieLife | World selection, life-simulation prototype, save integration | GitHub for code/assets; Supabase for cloud saves |
-| League Of Legacy | Eight-character viewer and future multiplayer game | GitHub for code/GLB assets; Supabase for future game data |
+| GEFFENITE | Eight-character viewer and future multiplayer game | GitHub for code/GLB assets; Supabase for future game data |
 | Astronaut mini-games | Jaque Matte and Pinkie Star (Mahjong Solitaire) | GitHub for game code/assets; local/cloud saves only after backend confirmation |
 | Geffenite | VIP beta battle-royale prototype | GitHub for gameplay/docs/assets; frontend gate consumes `starship-entitlements`; active-status validation is server-side |
 | GellyShow | Standalone 2D dress-up and runway game | GitHub for gameplay/docs/assets; online mode requires a future server |
@@ -27,7 +27,7 @@
 3. Connected project `fixwovymcfpfididtmud` is a separate catalog/Django backend and must not be reused for these games.
 4. Cloud save, gallery, avatar Storage, creator verification, and feedback resources are not yet verified on the frontend's configured project.
 5. The world files are preserved under `assets/The-LyrieLife/Worlds/<world>/`; the browser prototype currently renders CSS-based environments and does not parse proprietary `.world` formats.
-6. League Of Legacy currently provides a Three.js GLB character viewer, not a completed multiplayer gameplay loop.
+6. GEFFENITE currently provides a Three.js GLB character viewer, not a completed multiplayer gameplay loop.
 
 ## 3. Delivery phases
 
@@ -60,7 +60,7 @@
 - Build a converter/importer only after the format is understood; do not pretend CSS scenes are imported worlds.
 - Verify each world asset by filename, size, hash, and loader compatibility.
 
-### Phase 4 — League Of Legacy
+### Phase 4 — GEFFENITE
 - Verify every GLB path and model load, including loading/error states.
 - Add asset metadata (source, licence/permission, size, hash, scale, rig/animation status).
 - Keep Play disabled until gameplay and multiplayer services exist.

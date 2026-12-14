@@ -16,12 +16,12 @@ Este índice organiza la documentación sin cambiar nombres ni extensiones de lo
 | [../assets/ASSET_MANIFEST.md](../assets/ASSET_MANIFEST.md) | Inventario canónico de recursos, rutas, tamaños, hashes y estado de integración. |
 | [UNIVERSE_LAUNCH_SEQUENCE.md](UNIVERSE_LAUNCH_SEQUENCE.md) | Secuencia real de apertura, vídeos y destinos de los juegos. |
 
-## 2. League Of Legacy
+## 2. GEFFENITE
 
 | Documento | Función |
 |---|---|
-| [LEAGUE_OF_LEGACY_GAMEPLAY_BLUEPRINT.md](LEAGUE_OF_LEGACY_GAMEPLAY_BLUEPRINT.md) | Organización de recursos, estructura futura de runtime y primera vertical slice jugable de Entrenamiento. |
-| [LEAGUE_OF_LEGACY_LOGISTICS.md](LEAGUE_OF_LEGACY_LOGISTICS.md) | Fases de desarrollo, prioridades, dependencias y puertas de entrega. |
+| [GEFFENITE_GAMEPLAY_BLUEPRINT.md](GEFFENITE_GAMEPLAY_BLUEPRINT.md) | Organización de recursos, estructura futura de runtime y primera vertical slice jugable de Entrenamiento. |
+| [GEFFENITE_LOGISTICS.md](GEFFENITE_LOGISTICS.md) | Fases de desarrollo, prioridades, dependencias y puertas de entrega. |
 | [ENGINEERING_AUDIT.md](ENGINEERING_AUDIT.md) | Estado técnico, inventario de mapas, riesgos de licencia y límites de gameplay. |
 | [MAP_MODE_MATRIX.md](MAP_MODE_MATRIX.md) | Relación entre modos, mapas, reglas e impedimentos de autorización. |
 
@@ -38,7 +38,7 @@ Este índice organiza la documentación sin cambiar nombres ni extensiones de lo
 | [source/The_Logic01.txt](source/The_Logic01.txt) | Referencia visual y funcional de la logística del juego. |
 | [source/More_Interactions.txt](source/More_Interactions.txt) | Prototipo de interacciones contextuales; archivo fuente HTML conservado con extensión .txt. |
 
-**Estado resumido:** The LyrieLife funciona como prototipo web. Los archivos `.world` están almacenados en subcarpetas por mundo, pero todavía no tienen un importador que lea su formato original. CAL/CUL sigue esperando los modelos fuente masculino y femenino y sus texturas; no se deben sustituir por modelos de League Of Legacy.
+**Estado resumido:** The LyrieLife funciona como prototipo web. Los archivos `.world` están almacenados en subcarpetas por mundo, pero todavía no tienen un importador que lea su formato original. CAL/CUL sigue esperando los modelos fuente masculino y femenino y sus texturas; no se deben sustituir por modelos de GEFFENITE.
 
 ## 4. Geffenite — Batalla Estelar
 
@@ -90,7 +90,7 @@ Estos archivos se mantienen con sus nombres y ubicaciones originales. Son materi
 - `source/Guia_de_Controles.txt`, `source/More_Interactions.txt`, `source/TheLirie_s_Inst.txt` y `source/The_Logic01.txt` — fuentes originales de diseño y sistemas.
 - `../assets/The-LyrieLife/UI/` — HUD y menú de referencia, no conectados automáticamente al lanzador.
 - `../assets/The-LyrieLife/CAL-CUL/Create-A-Lyrie-preview.html` — vista previa separada del creador activo `cal-cul.html`.
-- `../assets/league-of-legacy/references/` — referencia visual de un cliente externo; no es interfaz propia ni permiso de reutilización.
+- `../assets/Geffenite/references/` — referencia visual de un cliente externo; no es interfaz propia ni permiso de reutilización.
 - `../assets/Geffenite/docs/` — dossier, requisitos VIP y mapa conceptual de Geffenite.
 - `../assets/GellyShow/Docs/` — información y reglas de GellyShow; el HTML de gameplay permanece separado.
 - `../assets/geffen-monopoly/` — juego Geffen: Monopoly y su documentación técnica.

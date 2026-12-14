@@ -13,7 +13,7 @@
 - `save-system.js` expects the `public.game_saves` table.
 - `gallery.js` expects `gallery_posts`, `gallery_starlights`, `gallery_comments`, `gallery_mentions`, and the `universe-gallery` Storage bucket.
 - `account-settings.js` expects `universe-avatars`, `creator_verification_applications`, and `user_feedback`.
-- `league-of-legacy.html` loads GLB models from `assets/league-of-legacy/characters/<name>.glb`.
+- `league-of-legacy.html` loads GLB models from `assets/Geffenite/characters/<name>.glb`.
 
 ## Verified Supabase projects available to the connected accounts
 

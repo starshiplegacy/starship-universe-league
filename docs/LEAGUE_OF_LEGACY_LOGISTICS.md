@@ -1,4 +1,4 @@
-# League Of Legacy — Logistics and Delivery Plan
+# GEFFENITE — Logistics and Delivery Plan
 
 **Review date:** 17 November 2026  
 **Repository:** `starshiplegacy/starship-universe-league` · `main`  
@@ -6,7 +6,7 @@
 
 ## 1. Executive decision
 
-League Of Legacy should move forward as a sequence of small, testable releases—not as a single large multiplayer launch. The current repository has a mode selector, a central map registry and prepared Three.js loading paths. It does **not** yet contain a complete playable match loop or production multiplayer service.
+GEFFENITE should move forward as a sequence of small, testable releases—not as a single large multiplayer launch. The current repository has a mode selector, a central map registry and prepared Three.js loading paths. It does **not** yet contain a complete playable match loop or production multiplayer service.
 
 The recommended first playable milestone is a **single-player Training vertical slice using an original or rights-cleared map**. It gives the project a controlled way to validate camera, movement, scale, collision, spawn placement, performance and browser compatibility before matchmaking is introduced.
 
@@ -51,7 +51,7 @@ Do not invent final numbers or competitive rules in code. Product decisions must
 Tasks:
 - Preserve `main` and all original map/model files.
 - Keep the repository private while rights and backend decisions remain open.
-- Confirm the map inventory against the recursive Git tree. The 17 November recount verifies 421 tracked files (633.82 MiB) under `assets/league-of-legacy/Map/`; the previous 411 figure was stale.
+- Confirm the map inventory against the recursive Git tree. The 17 November recount verifies 421 tracked files (633.82 MiB) under `assets/Geffenite/Map/`; the previous 411 figure was stale.
 - Run `python scripts/repo_audit.py` and JavaScript syntax checks.
 - Record the commit SHA, audit output and any outstanding failures.
 
@@ -105,7 +105,7 @@ Exit gate:
 **State:** Blocked until canonical Supabase project is confirmed
 
 Tasks:
-- Confirm which Supabase project is the approved backend for League Of Legacy. The frontend currently points to `wvyveduslbsuvyekeccf`; other project refs have appeared and must not be assumed equivalent.
+- Confirm which Supabase project is the approved backend for GEFFENITE. The frontend currently points to `wvyveduslbsuvyekeccf`; other project refs have appeared and must not be assumed equivalent.
 - Do not use the separate catalog/Django project as the game backend.
 - Design contracts for player profile, queue ticket, lobby, match, participant, team, event and result.
 - Decide which operations run server-side and how identity, authorization, rate limits and reconnects work.

@@ -1,11 +1,11 @@
-# League Of Legacy — engineering and logistics audit
+# GEFFENITE — engineering and logistics audit
 
 **Review date:** 17 November 2026  
 **Scope:** repository structure, map assets, mode routing, preview integration, rights risks, and current gameplay readiness.
 
 ## Executive assessment
 
-The repository has a single mode-to-map registry, a working navigation path from the League Of Legacy main menu to a mode selector, and a character viewer with eight selectable GLB models. The selector has Three.js loaders prepared for GLB and OBJ/MTL/DDS. However, all map previews are intentionally gated until the relevant rights are documented. This is a technical integration milestone, not a playable match system.
+The repository has a single mode-to-map registry, a working navigation path from the GEFFENITE main menu to a mode selector, and a character viewer with eight selectable GLB models. The selector has Three.js loaders prepared for GLB and OBJ/MTL/DDS. However, all map previews are intentionally gated until the relevant rights are documented. This is a technical integration milestone, not a playable match system.
 
 ## Mode and map inventory
 
@@ -55,7 +55,7 @@ The registry requires `licenseStatus: "cleared"` before enabling map preview. Do
 
 ## Backend and data governance
 
-The shared frontend configuration currently points to Supabase project `wvyveduslbsuvyekeccf`. Other Supabase project IDs have appeared in the wider project history, and the canonical backend for League Of Legacy has not been confirmed. No schema, credentials, tables or policies were changed during this map integration. Before implementing matchmaking or persistence, confirm the canonical project and document the data model, RLS policies, realtime usage and server-side authority.
+The shared frontend configuration currently points to Supabase project `wvyveduslbsuvyekeccf`. Other Supabase project IDs have appeared in the wider project history, and the canonical backend for GEFFENITE has not been confirmed. No schema, credentials, tables or policies were changed during this map integration. Before implementing matchmaking or persistence, confirm the canonical project and document the data model, RLS policies, realtime usage and server-side authority.
 
 ## Recommended implementation order
 
