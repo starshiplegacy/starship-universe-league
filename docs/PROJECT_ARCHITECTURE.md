@@ -86,15 +86,10 @@ Los recursos de mapas conservan sus formatos de origen en `assets/Geffenite/Map/
 - El portal lo ofrece como Gratis · Demo, con instalación simulada y lanzamiento desde Juegos instalados.
 - Incluye Solitario en Fila y Versus contra bot; no se ha verificado un servidor multijugador.
 
-### Starship Plus — plataforma audiovisual
+### STARSHIP Plus — aplicación independiente
 
-- Interfaz: `assets/starship-plus/starship-plus.html`.
-- Especificación: `assets/starship-plus/starship-plus-funcionalidades.txt`.
-- El acceso desde el portal está enlazado en el bloque de beneficios Starship Plus Pro para miembros.
-- La versión actual es una demostración: catálogo de muestra, reproductor simulado y datos guardados en localStorage. No reproduce vídeos reales ni autentica perfiles contra un backend.
-- La visibilidad del botón en el portal no protege el archivo estático frente a acceso directo. Cualquier estreno privado futuro requiere autorización real del servidor y medios privados.
+STARSHIP Plus no pertenece al portal ni a los módulos de STARSHIP UNIVERSE LEAGUE. Su interfaz y guía viven en el repositorio `starshiplegacy/starship-legacy-platform`, bajo `apps/public/starshipplus/`, y se abren mediante el botón del televisor de GeffenWeverse. El botón de control permanece reservado a Universe League. La interfaz actual sigue siendo demostrativa: el catálogo usa títulos de muestra, el reproductor es simulado y el estado local se guarda en el navegador.
 
-Estos proyectos mantienen sus propios recursos y no se mezclan con The LyrieLife, CAL/CUL, GEFFENITE, Geffenite, GellyShow, Pinkie Star ni Jaque Matte.
 
 ## Recursos compartidos
 
