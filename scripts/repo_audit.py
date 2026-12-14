@@ -112,12 +112,11 @@ def static_audit():
             errors.append("Geffen: Monopoly is missing its catalog or library registration.")
         if 'data-install-game="star-solitaire"' not in index_text or '"star-solitaire"' not in app_text:
             errors.append("Club de Cartas is missing its catalog or library registration.")
-        if 'href="./assets/starship-plus/starship-plus.html"' not in index_text:
-            errors.append("Starship Plus member-area link is missing.")
+        if 'assets/starship-plus/starship-plus.html' in index_text:
+            errors.append("STARSHIP Plus must remain outside the Universe League portal.")
         for relative in (
             "assets/geffen-monopoly/geffen_monopoly_juego_de_mesa_interactivo.html",
             "assets/star-solitaire/club_de_cartas_solitario_y_versus.html",
-            "assets/starship-plus/starship-plus.html",
         ):
             if not (ROOT / relative).is_file():
                 errors.append(f"Missing new experience file: {relative}")
