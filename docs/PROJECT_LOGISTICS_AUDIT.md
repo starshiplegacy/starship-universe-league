@@ -23,13 +23,11 @@ La prioridad logística es cerrar primero los bloqueos de backend, derechos y va
 | Pinkie Star | Mahjong Solitaire; descarga/instalación y lanzamiento desde biblioteca | Implementado bajo nombre visible Pinkie Star; guardado nuevo usa pinkie-star y recupera pixxy-up anterior |
 | Geffen: Monopoly | Tablero 7×7, 24 casillas; bots y Pass & Play local | Catálogo Gratis · Demo y biblioteca; QA de navegador pendiente |
 | Club de Cartas | Solitario en Fila y Versus contra bot | Catálogo Gratis · Demo y biblioteca; QA de navegador pendiente |
-| Starship Plus | Interfaz de streaming, catálogo de muestra y player simulado | Enlace de miembros; no hay vídeo real, backend de perfiles ni estrenos privados conectados |
 | Vídeos de inicio | 3 MP4 publicados en assets/videos/ | Lanzador usa los nombres reales actuales |
 | Geffenite | Gameplay HTML, mapa conceptual, 2 DOCX, icono y póster | Beta VIP presentada; conservar entitlement activo y fuentes originales |
 | GellyShow | Juego HTML autónomo, 2 documentos MD y recursos; Gratis · Demo con instalación desde catálogo | Juego base conectado al flujo de instalación; Online pendiente de servidor |
 | Geffen: Monopoly | Juego HTML de tablero y documento técnico; Gratis · Demo | Conectado al catálogo y biblioteca; bots y Pass & Play local descritos; QA pendiente |
 | Club de Cartas | Juego HTML con Solitario en Fila y Versus contra bot; Gratis · Demo | Conectado al catálogo y biblioteca; sin online verificado; QA pendiente |
-| Starship Plus | Plataforma HTML con guía de funciones y reproductor simulado | Enlazada desde beneficios de miembros; vídeos reales, backend y perfiles sincronizados pendientes |
 | Documentación | Índice, arquitectura, manifiesto, planes y auditorías | Referencias principales consolidadas; fuentes originales preservadas |
 
 ### Rutas de mundo
@@ -131,13 +129,12 @@ La revisión se realizó sobre el árbol y los archivos de GitHub. No se ejecut�
 - El progreso de 60 segundos es una simulación de instalación para la demo: registra el juego en la biblioteca local por usuario, pero no descarga un paquete nativo ni sincroniza instalaciones entre dispositivos.
 
 
-## Universe Pay y beneficios Starship Plus — 17 de noviembre de 2026
+## Separación de STARSHIP Plus — 14 de diciembre de 2026
 
-- El botón Universe Pay abre el panel de planes y beneficios sin exigir inicio de sesión para consultar la información.
-- Las membresías Baby-Star, Young-Moon y Exoplanet se presentan con los precios ya existentes en el portal. Las tres incluyen estrenos anticipados de Starship Plus y acceso incluido a Starship Plus Pro.
-- Young-Moon y Exoplanet se clasifican como VIP: acceso a juegos/betas VIP y 50 % de descuento en compras elegibles. Ejemplo informativo: un producto de US$10 queda en US$5.
-- La sección de estrenos se muestra a cuentas con membresía activa devuelta por `starship-entitlements`; visitantes sin membresía ven el panel informativo de Universe Pay.
-- Límites actuales: no hay pasarela de pago ni checkout conectado; los descuentos son informativos y aún no se aplican a transacciones. No se ha proporcionado una URL del portal Starship Plus Pro ni enlaces de estrenos privados; esos destinos deben conectarse antes de prometer reproducción o acceso directo.
+- STARSHIP Plus ya no forma parte del portal, la barra lateral ni los beneficios de Universe League.
+- La aplicación y su guía se trasladaron a `starshiplegacy/starship-legacy-platform/apps/public/starshipplus/`.
+- El botón del televisor de GeffenWeverse abre la ruta independiente `#starshipplus`; el botón de control continúa abriendo Universe League.
+- El catálogo de STARSHIP Plus sigue siendo una demostración: el reproductor simula la reproducción y los títulos son datos de muestra. No se afirma que haya vídeo real ni perfiles sincronizados.
 
 
 ## Nuevos juegos y plataforma — integración 17 de noviembre de 2026
@@ -152,10 +149,6 @@ La revisión se realizó sobre el árbol y los archivos de GitHub. No se ejecut�
 - PLAY abre el HTML autónomo con Solitario en Fila y Versus contra bot.
 - No se debe presentar el modo Versus como multijugador online.
 
-### Starship Plus
-- Se enlazó desde la sección Starship Plus Pro del área de miembros.
-- La interfaz tiene navegación, filtros, búsqueda, My List, preferencias y progreso local; el reproductor es simulado y no reproduce vídeo real.
-- No hay conexión de cuentas, perfiles multiusuario, contenido privado, HLS ni checkout. El enlace visible para miembros es solo una condición de interfaz; un contenido privado futuro debe autorizarse en backend.
 
 ### Límites y pruebas
 - La instalación común tarda 60 segundos como simulación y solo registra el identificador en localStorage por usuario; no descarga los HTML ni sincroniza dispositivos.
