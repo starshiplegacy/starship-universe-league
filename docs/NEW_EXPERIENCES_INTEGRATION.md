@@ -21,17 +21,10 @@
 - Integración: panel Gratis · Demo → Instalar → Juegos instalados → PLAY.
 - El modo Versus contra bot no equivale a juego online; no se encontró un servidor de partidas.
 
-## 3. Starship Plus
+## 3. STARSHIP Plus — trasladado
 
-- Plataforma: `assets/starship-plus/starship-plus.html`.
-- Guía: `assets/starship-plus/starship-plus-funcionalidades.txt`.
-- El portal ofrece el enlace desde el bloque Starship Plus Pro del área de miembros.
-- La interfaz contiene navegación For You / Drama & Movie / SPORT, búsqueda, filas de catálogo, fichas, My List, ajustes y reproductor simulado.
-- Los datos del perfil, favoritos, progreso y preferencias se guardan en localStorage del navegador.
-- No hay vídeo real: el reproductor simula el avance y anima un fondo espacial. Los títulos son datos de muestra.
-- No hay autenticación real, sincronización de perfiles, backend de catálogo, HLS, checkout ni enlaces privados de estrenos.
+STARSHIP Plus se trasladó a su aplicación independiente en `starshiplegacy/starship-legacy-platform/apps/public/starshipplus/`. Ya no se integra en el catálogo, el área de miembros ni la navegación de STARSHIP UNIVERSE LEAGUE. Su entrada es el botón del televisor de GeffenWeverse. La interfaz conserva For You / Drama & Movie / SPORT, búsqueda, filas de catálogo, fichas, My List, ajustes y reproductor simulado. No hay vídeo real ni perfiles sincronizados.
 
-**Seguridad:** el bloque del portal oculta el acceso directo a visitantes sin membresía, pero el HTML estático puede abrirse por su ruta. No almacenar ni publicar contenido privado dentro del archivo. Antes de estrenos exclusivos, implementar autorización de servidor basada en entitlement y URLs de vídeo privadas/firmadas.
 
 ## 4. Flujo de catálogo y biblioteca
 
