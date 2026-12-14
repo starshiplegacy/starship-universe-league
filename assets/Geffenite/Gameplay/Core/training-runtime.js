@@ -82,7 +82,7 @@ spawnMarker.position.set(0,0.025,8);
 scene.add(spawnMarker);
 
 const characterSelect = document.getElementById("character-select");
-const chosenAreborn = sessionStorage.getItem("leagueOfLegacyAreborn");
+const chosenAreborn = sessionStorage.getItem("geffeniteAreborn");
 const characterKey = chosenAreborn ? chosenAreborn.toLowerCase().replace(/[^a-z0-9]/g,"") : "";
 if (characterSelect && [...characterSelect.options].some(option => option.value === characterKey)) characterSelect.value = characterKey;
 const player = new PlayerController(scene, characterSelect?.value || "charlotte");
@@ -112,25 +112,48 @@ beginButton.addEventListener("click",async()=>{
 function triggerAttack(kind) {
   if (!loaded || paused || !startOverlay.hidden) return;
   const settings = {
-    passive: { label:"Ataque pasivo · Q", color:0x83d9d0, radius:0.85, duration:0.48, forward:0.7 },
-    hybrid: { label:"Ataque pasivo-agresivo · W", color:0x9b8bdf, radius:1.45, duration:0.58, forward:1.15 },
-    aggressive: { label:"Ataque agresivo · E", color:0xff9b63, radius:2.15, duration:0.68, forward:1.8 },
-    tiny: { label:"Ataque diminuto · H", color:0xf6e6a5, radius:0.42, duration:0.22, forward:0.55 }
+    passive: { label:"Ataque pasivo · Q", radius:0.72, duration:0.62, forward:0.9, count:12 },
+    hybrid: { label:"Ataque híbrido · W", radius:1.25, duration:0.82, forward:1.2, count:22 },
+    aggressive: { label:"Ataque agresivo · E", radius:1.9, duration:1.05, forward:1.7, count:34 },
+    tiny: { label:"Hechizo diminuto · H", radius:0.38, duration:0.42, forward:0.65, count:8 }
   };
-  const config = settings[kind];
-  if (!config) return;
-  const animationKey = { passive:"passive", hybrid:"hybrid", aggressive:"aggressive", tiny:"tiny" }[kind];
+  const config=settings[kind]; if(!config)return;
+  const animationKey={passive:"passive",hybrid:"hybrid",aggressive:"aggressive",tiny:"tiny"}[kind];
   player.playAnimation(player.animationClips[animationKey]);
-  messageLabel.textContent = config.label + " · efecto visual de prueba";
-  const direction = new THREE.Vector3(-Math.sin(followCamera.yaw),0,-Math.cos(followCamera.yaw));
-  const position = player.root.position.clone().addScaledVector(direction,config.forward);
-  position.y += 1.05;
-  const geometry = new THREE.SphereGeometry(config.radius,20,14);
-  const material = new THREE.MeshBasicMaterial({color:config.color,transparent:true,opacity:0.58,wireframe:true,depthWrite:false});
-  const effect = new THREE.Mesh(geometry,material);
-  effect.position.copy(position);
-  scene.add(effect);
-  attackEffects.push({mesh:effect,material,duration:config.duration,elapsed:0});
+  const magic=player.character.magic||{motif:"arcane-runes",color:0x9b8bdf,accent:0xffffff};
+  const primary=new THREE.Color(magic.color),secondary=new THREE.Color(magic.accent);
+  messageLabel.textContent=config.label+" · "+player.character.name+" · "+magic.motif;
+  const direction=new THREE.Vector3(-Math.sin(followCamera.yaw),0,-Math.cos(followCamera.yaw));
+  const origin=player.root.position.clone().addScaledVector(direction,config.forward); origin.y+=1.05;
+  const root=new THREE.Group();root.position.copy(origin);root.rotation.y=followCamera.yaw;scene.add(root);
+  const materials=[];
+  const addMaterial=(color,opacity=0.9)=>{const m=new THREE.MeshBasicMaterial({color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});materials.push(m);return m};
+  const ringCount=magic.motif==="sonic-tide"?3:kind==="aggressive"?2:1;
+  const rings=[];
+  for(let i=0;i<ringCount;i++){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(config.radius*(0.55+i*0.22),0.035+(kind==="aggressive"?0.025:0),8,64),addMaterial(i%2?secondary:primary,0.85));
+    ring.rotation.x=Math.PI/2;ring.position.y=-0.72+i*0.22;root.add(ring);rings.push(ring);
+  }
+  const core=new THREE.Mesh(new THREE.SphereGeometry(config.radius*0.36,16,12),addMaterial(secondary,0.9));
+  core.position.set(0,0,-0.12);root.add(core);
+  const shards=[],crystal=["frost-tide","prismatic-crystal"].includes(magic.motif),petal=magic.motif==="faerie-bloom";
+  for(let i=0;i<config.count;i++){
+    const angle=(i/config.count)*Math.PI*2,spread=config.radius*(0.55+Math.random()*0.8);
+    const geo=crystal?new THREE.OctahedronGeometry(0.09+Math.random()*0.11):petal?new THREE.TetrahedronGeometry(0.08+Math.random()*0.1):new THREE.SphereGeometry(0.045+Math.random()*0.07,7,6);
+    const shard=new THREE.Mesh(geo,addMaterial(i%3===0?secondary:primary,0.95));
+    shard.position.set(Math.cos(angle)*spread,(Math.random()-0.5)*1.2,-Math.sin(angle)*spread);
+    shard.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);root.add(shard);
+    shards.push({mesh:shard,velocity:new THREE.Vector3(Math.cos(angle)*(0.9+Math.random()*1.5),0.5+Math.random()*1.6,-Math.sin(angle)*(0.9+Math.random()*1.5)),spin:(Math.random()-0.5)*7});
+  }
+  const bolts=[];
+  if(["arcane-runes","cyber-arc","starlight"].includes(magic.motif)||kind==="aggressive"){
+    for(let b=0;b<(kind==="aggressive"?5:2);b++){
+      const pts=[],x=(Math.random()-0.5)*config.radius*1.5,z=-0.2-b*0.08;pts.push(new THREE.Vector3(x,0.2,z));
+      for(let n=1;n<6;n++)pts.push(new THREE.Vector3(x+(Math.random()-0.5)*0.65,n*0.32,z-Math.random()*0.18));
+      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),addMaterial(b%2?secondary:primary,0.95));root.add(line);bolts.push(line);
+    }
+  }
+  attackEffects.push({root,rings,core,shards,bolts,materials,duration:config.duration,elapsed:0});
 }
 window.addEventListener("keydown",event=>{
   const key=event.key.toLowerCase();
@@ -198,18 +221,15 @@ function animate(now) {
   const delta = Math.min((now-lastTime)/1000,0.05);
   lastTime = now;
   if (!paused && loaded && startOverlay.hidden) player.update(delta,followCamera.yaw);
-  for (let i=attackEffects.length-1;i>=0;i--) {
-    const effect=attackEffects[i];
-    effect.elapsed+=delta;
-    const progress=Math.min(effect.elapsed/effect.duration,1);
-    effect.mesh.scale.setScalar(0.55+progress*1.1);
-    effect.material.opacity=0.58*(1-progress);
-    if(progress>=1){
-      scene.remove(effect.mesh);
-      effect.mesh.geometry.dispose();
-      effect.material.dispose();
-      attackEffects.splice(i,1);
-    }
+  for(let i=attackEffects.length-1;i>=0;i--){
+    const effect=attackEffects[i];effect.elapsed+=delta;
+    const p=Math.min(effect.elapsed/effect.duration,1),fade=1-p;
+    effect.root.rotation.y+=delta*(1.2+p*2.2);
+    effect.core.scale.setScalar(0.7+p*1.9);effect.core.material.opacity=0.9*fade;
+    effect.rings.forEach((ring,index)=>{ring.scale.setScalar(0.8+p*(2.2+index*.35));ring.material.opacity=.82*fade;ring.rotation.z+=delta*(index%2?1.8:-1.8)});
+    effect.shards.forEach(s=>{s.mesh.position.addScaledVector(s.velocity,delta);s.mesh.rotation.x+=s.spin*delta;s.mesh.rotation.y+=s.spin*.7*delta;s.mesh.material.opacity=.95*fade});
+    effect.bolts.forEach(line=>{line.material.opacity=.95*fade});
+    if(p>=1){scene.remove(effect.root);effect.root.traverse(o=>{o.geometry?.dispose()});effect.materials.forEach(m=>m.dispose());attackEffects.splice(i,1)}
   }
   followCamera.update(delta);
   renderer.render(scene,camera);

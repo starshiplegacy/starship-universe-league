@@ -3,7 +3,7 @@
  * Map assignment and rulesets are independent. This file does not claim that
  * collision, spawn points, navigation or match simulation are implemented.
  */
-const ROOT = new URL("./assets/league-of-legacy/Map/", import.meta.url).href;
+const ROOT = new URL("./assets/Geffenite/Map/", import.meta.url).href;
 
 export const MAPS = Object.freeze({
   summonersRift: Object.freeze({
@@ -43,15 +43,15 @@ export const MAPS = Object.freeze({
     notes: "GLB present; inspect scale, material appearance, memory use, collision and spawn points before gameplay."
   }),
   training: Object.freeze({
-    id: "training-main",
-    name: "Training",
-    sourcePath: ROOT + "For Training/",
-    format: "glb",
-    entry: "For_Training.glb",
-    runtimeStatus: "preview-candidate",
-    licenseStatus: "not-verified",
-    notes: "One GLB entry is currently visible in this folder; confirm whether additional training maps will be added."
-  })
+    id: "training-main", name: "Arena original de entrenamiento",
+    sourcePath: new URL("./assets/Geffenite/Gameplay/", import.meta.url).href,
+    format: "procedural-three", entry: "Core/training-runtime.js",
+    runtimeStatus: "runtime-ready", licenseStatus: "project-authored",
+    archivedAsset: ROOT + "For Training/For_Training.glb",
+    notes: "El prototipo utiliza una arena procedural original. El GLB de Training se conserva sin cargar hasta verificar sus derechos."
+  }),
+  geffeniteBattle: Object.freeze({id:"geffenite-battle-estelar",name:"GEFFENITE: Batalla Estelar",sourcePath:new URL("./assets/Geffenite/gameplay/",import.meta.url).href,format:"html-game",entry:"Geffenite_ Batalla Estelar.html",runtimeStatus:"runtime-ready",licenseStatus:"project-authored",notes:"Juego procedural Three.js con isla, botín, bots, tormenta y radar de sonido."}),
+  ecoSonicMap: Object.freeze({id:"eco-sonico-cosmico",name:"Mapa Eco Sónico Cósmico",sourcePath:new URL("./assets/Geffenite/docs/",import.meta.url).href,format:"html-map",entry:"Geffenite_ mapa de Eco Sónico Cósmico.html",runtimeStatus:"runtime-ready",licenseStatus:"project-authored",notes:"Mapa SVG interactivo de zonas, botín y tormenta; vista conceptual, no escena 3D de combate."})
 });
 
 export const GAME_MODES = Object.freeze({
@@ -75,11 +75,9 @@ export const GAME_MODES = Object.freeze({
     mapId: MAPS.versus45.id, rulesetId: "versus-4-to-5",
     rulesStatus: "design-pending"
   }),
-  training: Object.freeze({
-    id: "training", name: "Entrenamiento",
-    mapId: MAPS.training.id, rulesetId: "training",
-    rulesStatus: "design-pending"
-  })
+  training: Object.freeze({id:"training",name:"Entrenamiento",mapId:MAPS.training.id,rulesetId:"training",rulesStatus:"prototype"}),
+  geffeniteBattle: Object.freeze({id:"geffenite-battle-estelar",name:"Batalla Estelar",mapId:MAPS.geffeniteBattle.id,rulesetId:"geffenite-battle-estelar",rulesStatus:"prototype"}),
+  ecoSonicMap: Object.freeze({id:"eco-sonico-cosmico",name:"Mapa Eco Sónico Cósmico",mapId:MAPS.ecoSonicMap.id,rulesetId:"eco-sonico-cosmico",rulesStatus:"interactive-map"})
 });
 
 export function getGameMode(modeId) {
@@ -95,9 +93,7 @@ export function getModeLaunchInfo(modeId) {
   const map = getMapForMode(modeId);
   return Object.freeze({
     mode, map,
-    canLoadPreview: map.runtimeStatus === "preview-candidate" &&
-      map.licenseStatus === "cleared" &&
-      (map.format === "glb" || map.format === "obj-mtl-dds")
+    canLoadPreview: (map.runtimeStatus === "preview-candidate" && map.licenseStatus === "cleared" && (map.format === "glb" || map.format === "obj-mtl-dds")) || (map.runtimeStatus === "runtime-ready" && map.licenseStatus === "project-authored" && ["procedural-three","html-game","html-map"].includes(map.format))
   });
 }
 export function assertMapAllowedForProduction(modeId) {
