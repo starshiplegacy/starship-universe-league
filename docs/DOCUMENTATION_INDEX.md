@@ -67,9 +67,8 @@ Este índice organiza la documentación sin cambiar nombres ni extensiones de lo
 |---|---|
 | [Geffen: Monopoly](../assets/geffen-monopoly/geffen_monopoly_juego_de_mesa_interactivo.html) | Juego de mesa HTML con bots y modo local. [Documentación técnica](../assets/geffen-monopoly/documentaci_n_del_sistema_geffen_monopoly.txt). |
 | [Club de Cartas](../assets/star-solitaire/club_de_cartas_solitario_y_versus.html) | Solitario en Fila y modo Versus contra bot. |
-| [Starship Plus](../assets/starship-plus/starship-plus.html) | Plataforma audiovisual demostrativa. [Guía de funcionalidades](../assets/starship-plus/starship-plus-funcionalidades.txt). |
 
-**Estado resumido:** Geffen: Monopoly y Club de Cartas están conectados al catálogo gratuito y a la biblioteca de juegos instalados; la instalación sigue siendo una simulación local de 60 segundos. Starship Plus tiene una interfaz funcional de demostración, pero su reproductor no contiene vídeo real y no usa cuentas ni backend propios. Su enlace se encuentra en el área de miembros.
+**Estado resumido:** Geffen: Monopoly y Club de Cartas están conectados al catálogo gratuito y a la biblioteca de juegos instalados; la instalación sigue siendo una simulación local de 60 segundos. STARSHIP Plus se trasladó fuera de este repositorio y funciona como aplicación independiente en `starship-legacy-platform/apps/public/starshipplus/`, abierta desde el botón del televisor de GeffenWeverse.
 
 ## 7. Auditorías de servicios y sincronización
 
@@ -95,7 +94,6 @@ Estos archivos se mantienen con sus nombres y ubicaciones originales. Son materi
 - `../assets/GellyShow/Docs/` — información y reglas de GellyShow; el HTML de gameplay permanece separado.
 - `../assets/geffen-monopoly/` — juego Geffen: Monopoly y su documentación técnica.
 - `../assets/star-solitaire/` — Club de Cartas, Solitario y Versus.
-- `../assets/starship-plus/` — interfaz demostrativa de Starship Plus y guía de funcionalidades.
 
 ## 9. Reglas para mantener la documentación
 
