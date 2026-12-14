@@ -83,8 +83,11 @@
     if (profile.language && typeof window.applyUniverseLanguage === "function") window.applyUniverseLanguage(profile.language);
     signedAvatarUrl = null;
     if (profile.avatar_path) {
-      const {data: signed,error:signedError} = await client.storage.from("profile-media").createSignedUrl(profile.avatar_path,3600);
-      if (!signedError) signedAvatarUrl = signed?.signedUrl || null;
+      if (/^https?:\\/\\//i.test(profile.avatar_path)) signedAvatarUrl = profile.avatar_path;
+      else {
+        const {data: signed,error:signedError} = await client.storage.from("profile-media").createSignedUrl(profile.avatar_path,3600);
+        if (!signedError) signedAvatarUrl = signed?.signedUrl || null;
+      }
     }
     renderAvatar(signedAvatarUrl);
   }
