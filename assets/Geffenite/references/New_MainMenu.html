@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>League of Legends – Home (LyrieLife)</title>
+<title>GEFFENITE · Main Menu</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#010a13;--gold:#c8aa6e;--gold-d:#785a28;--txt:#a09b8c;--hi:#f0e6d2;--blue:#0397ab;color-scheme:dark}
@@ -234,7 +234,7 @@ const G={
  coins:['BOTÍN','Cofres y recompensas',['#b45309','#f59e0b','#fde047'],()=>'<div class="gr" style="grid-template-columns:repeat(3,1fr)">'+[1,2,3].map(()=>`<div class="tc h" data-chest style="text-align:center"><div class="big">&#127873;</div><h3>Cofre</h3><p>Toca para abrir</p></div>`).join('')+'</div>'],
  rp:['ESTRELLAS','Tu saldo',['#444','#7a7a8c','#d8d0bd'],()=>'<div class="tc"><p>Saldo</p><div class="big">&#9733; 00</div></div>'],
  be:['CRISTALES AZULES','Tu saldo',['#0d47a1','#1976d2','#4fc3f7'],()=>'<div class="tc"><p>Saldo</p><div class="big">&#9670; 00</div></div>'],
- notifs:['NOTIFICACIONES','Tienes avisos nuevos',['#37474f','#ff7043','#ffca28'],()=>'<div class="gr" style="grid-template-columns:1fr">'+['¡Bienvenido a League Of Legacy!','Nuevo evento disponible: Odyssey','Rotación gratuita actualizada'].map(t=>`<div class="tc h" data-dis><h3>${t}</h3><p>Toca para descartar</p></div>`).join('')+'</div>'],
+ notifs:['NOTIFICACIONES','Tienes avisos nuevos',['#37474f','#ff7043','#ffca28'],()=>'<div class="gr" style="grid-template-columns:1fr">'+['¡Bienvenido a GEFFENITE!','Nuevo evento disponible: Odyssey','Rotación gratuita actualizada'].map(t=>`<div class="tc h" data-dis><h3>${t}</h3><p>Toca para descartar</p></div>`).join('')+'</div>'],
  settings:['AJUSTES','Personaliza tu experiencia',['#263238','#546e7a','#26c6da'],()=>'<div class="tc" style="max-width:520px">'+sw('sound','Sonido')+sw('music','Música')+sw('anim','Animar personajes')+sw('hq','Calidad alta')+'</div>'],
  help:['AYUDA','Preguntas frecuentes',['#004d40','#00897b','#a5d6a7'],()=>card('¿Cómo juego?','Pulsa PLAY, elige tu personaje y bloquéalo.')+'<br>'+card('¿Cómo vuelvo?','Usa el triángulo de arriba a la izquierda o la tecla Esc.')],
  chat:['CHAT','Mensajes',['#311b92','#5e35b1','#ba68c8'],()=>card('Sin mensajes','Cuando tengas amigos conectados aparecerán aquí.')],
@@ -478,7 +478,7 @@ tick();
 </style>
 <div id="ul-flow" aria-live="polite">
  <section class="ul-panel" id="ul-flow-panel">
-  <div class="ul-kicker">League of Legacy · Match setup</div>
+  <div class="ul-kicker">GEFFENITE · Match setup</div>
   <h2 class="ul-title" id="ul-flow-title">Selecciona un mapa</h2>
   <p class="ul-sub" id="ul-flow-sub">Elige el campo de batalla. Podrás confirmar tu selección antes de continuar.</p>
   <div id="ul-flow-content"></div>
@@ -522,7 +522,7 @@ function render(){
  }else if(step==='starpion'){
   title.textContent='Ficha de Areborn';
   sub.textContent='La identidad de los campeones que defienden Nexarie.';
-  content.innerHTML='<div class="ul-grid"><article class="ul-option selected"><span class="ul-kicker">NOMBRE COLECTIVO · GUERREROS</span><strong>Areborn</strong><small>Nombre oficial de los guerreros de Nexarie. Cada integrante ostenta el rango de Campeón o Campeona de la Liga.</small></article><article class="ul-option"><span class="ul-kicker">CURIOSIDAD · NOMBRE DESCARTADO</span><strong>Starpion</strong><small>Una denominación anterior formada por Star (estrella) + Champion (campeón). Se conserva como curiosidad del desarrollo; no es el nombre oficial.</small></article><article class="ul-option"><span class="ul-kicker">MUNDO</span><strong>Nexarie</strong><small>ネクサリエ · 넥사리. El territorio donde se desarrolla League Of Legacy.</small></article><article class="ul-option"><span class="ul-kicker">HABITANTES</span><strong>Nexarios</strong><small>ネクサリー人 · 넥사리인. La población de Nexarie.</small></article><article class="ul-option"><span class="ul-kicker">COMUNIDAD POLÍTICA</span><strong>Concordes</strong><small>Seres mágicos, híbridos de humanos y mágicos, y tecnomágicos.</small></article></div><p class="ul-sub" style="margin-top:18px">League Of Legacy · Starship Universe League · Starship Legacy Entertainment, LLC</p>';
+  content.innerHTML='<div class="ul-grid"><article class="ul-option selected"><span class="ul-kicker">NOMBRE COLECTIVO · GUERREROS</span><strong>Areborn</strong><small>Nombre oficial de los guerreros de Nexarie. Cada integrante ostenta el rango de Campeón o Campeona de la Liga.</small></article><article class="ul-option"><span class="ul-kicker">CURIOSIDAD · NOMBRE DESCARTADO</span><strong>Starpion</strong><small>Una denominación anterior formada por Star (estrella) + Champion (campeón). Se conserva como curiosidad del desarrollo; no es el nombre oficial.</small></article><article class="ul-option"><span class="ul-kicker">MUNDO</span><strong>Nexarie</strong><small>ネクサリエ · 넥사리. El territorio donde se desarrolla GEFFENITE.</small></article><article class="ul-option"><span class="ul-kicker">HABITANTES</span><strong>Nexarios</strong><small>ネクサリー人 · 넥사리인. La población de Nexarie.</small></article><article class="ul-option"><span class="ul-kicker">COMUNIDAD POLÍTICA</span><strong>Concordes</strong><small>Seres mágicos, híbridos de humanos y mágicos, y tecnomágicos.</small></article></div><p class="ul-sub" style="margin-top:18px">GEFFENITE · Starship Universe League · Starship Legacy Entertainment, LLC</p>';
   next.textContent='VOLVER A PERSONAJES';
  }else if(step==='loading'){
   title.textContent='Preparando partida';sub.textContent='Preparando '+map.name+' y '+character+'. No se descargará ni abrirá ningún modelo de mapa todavía.';
@@ -574,4 +574,4 @@ document.getElementById('play')?.addEventListener('click', function(event){
 }, true);
 </script>
 
-<div id="mobile-landscape" role="status"><div class="card"><strong>LEAGUE OF LEGACY</strong><p>Para disfrutar el menú y los selectores en el móvil, gira tu dispositivo a posición horizontal.</p><p style="margin-top:12px;font-size:12px">Compatible con controles táctiles en Android y iOS.</p></div></div></body></html>
+<div id="mobile-landscape" role="status"><div class="card"><strong>GEFFENITE</strong><p>Para disfrutar el menú y los selectores en el móvil, gira tu dispositivo a posición horizontal.</p><p style="margin-top:12px;font-size:12px">Compatible con controles táctiles en Android y iOS.</p></div></div></body></html>
