@@ -271,22 +271,12 @@ El tablero tiene 24 casillas en un perímetro 7×7. La documentación describe p
 
 El menú incluye Solitario en Fila (un jugador) y Versus contra un bot. No se afirma que tenga multijugador online. El nombre visible del HTML es CLUB DE CARTAS; la carpeta de origen `star-solitaire` se conserva.
 
-### Starship Plus — plataforma audiovisual
-
-| Archivo | Ruta | Tamaño | Git blob SHA | Estado |
-|---|---|---:|---|---|
-| Plataforma | `assets/starship-plus/starship-plus.html` | 174,042 bytes | `383e9bebc12ff39d877daffd7cd7e5fc8c9a7f49` | Interfaz web demostrativa; enlazada desde el área de miembros |
-| Guía de funcionalidades | `assets/starship-plus/starship-plus-funcionalidades.txt` | 4,376 bytes | `b32cfcd944bfc26345e51e9b5285c814c70e7977` | Especificación de navegación, catálogo y controles |
-
-Incluye vistas de catálogo (For You, Drama & Movie y SPORT), búsqueda, lista personal, ajustes y un reproductor simulado. El propio documento fuente indica que no reproduce vídeo real: el catálogo usa títulos de muestra y el reproductor simula el progreso con animación. El perfil, favoritos, progreso y ajustes se guardan en localStorage; no equivale a cuentas reales ni sincronización entre dispositivos.
-
-El acceso directo se enlazó dentro del bloque de Starship Plus Pro visible para miembros. Esta visibilidad es una condición de interfaz, no un control de seguridad del archivo estático: cualquier contenido privado futuro debe protegerse mediante autorización del servidor y enlaces firmados/privados. No hay checkout, pasarela de pago ni enlaces de estrenos privados conectados.
 
 ### Integración en el portal
 
 - Geffen: Monopoly y Club de Cartas aparecen en el panel **Gratis · Demo** del catálogo.
 - Ambos utilizan el flujo existente **Catálogo → Instalar → Juegos instalados → PLAY**. El temporizador de 60 segundos simula el registro en la biblioteca local por cuenta; no descarga un paquete.
-- El botón **Abrir Starship Plus** está dentro del bloque de beneficios para miembros.
+- STARSHIP Plus se mantiene en su repositorio independiente; no se registra como recurso de Universe League.
 - Se conservan nombres, extensiones y directorios originales. No se mezclan con Geffenite, GellyShow, The LyrieLife, CAL/CUL ni GEFFENITE.
 - QA visual/interactivo en navegador queda pendiente; la conexión de rutas no demuestra que todas las mecánicas estén probadas.
 
