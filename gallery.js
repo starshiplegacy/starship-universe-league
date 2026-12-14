@@ -68,12 +68,12 @@
     const [postsResult, directoryResult, badgesResult] = await Promise.all([
       client.from("gallery_posts").select("*").eq("status","published").order("published_at",{ascending:false}).limit(40),
       client.from("public_profile_directory").select("id,public_id,first_name,last_name,bio"),
-      client.from("user_badges").select("user_id,badge_key,status").eq("status","active")
+      client.from("user_badges").select("user_id,badge_key,expires_at,revoked_at").is("revoked_at",null)
     ]);
     if (postsResult.error) { feed.innerHTML = '<p class="gallery-empty">No pudimos cargar Gallery. ' + escapeHtml(postsResult.error.message) + '</p>'; return; }
     profileDirectory = directoryResult.data || [];
     const badgesByUser = {};
-    (badgesResult.data || []).forEach(item => (badgesByUser[item.user_id] ||= []).push(item));
+    (badgesResult.data || []).filter(item => !item.expires_at || new Date(item.expires_at) > new Date()).forEach(item => (badgesByUser[item.user_id] ||= []).push(item));
     let posts = postsResult.data || [];
     if (activeFilter !== "all") posts = posts.filter(post => post.category === activeFilter);
     if (!posts.length) {
