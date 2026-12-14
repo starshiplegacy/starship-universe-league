@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b73"><title>League Of Legacy · Visor de Areborn</title>
+<meta name="theme-color" content="#123b73"><title>GEFFENITE · Visor de Areborn</title>
 <style>
 :root{color-scheme:dark;--glass:rgba(13,28,54,.72);--line:rgba(255,255,255,.34);--gold:#e7d7b1}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#fff}
@@ -41,7 +41,7 @@ button:hover{background:rgba(40,75,120,.86);border-color:#fff;transform:translat
 <div id="scene"></div><div id="vignette"></div>
 <button id="home" class="top">← MENÚ DE INICIO</button>
 <button id="map" class="top">SELECCIONAR MAPA →</button>
-<div id="hint">LEAGUE OF LEGACY · SELECCIÓN DE AREBORN</div>
+<div id="hint">GEFFENITE · SELECCIÓN DE AREBORN</div>
 <button id="preselect" disabled>PRESELECCIONAR</button>
 <section id="identity"><div class="kicker">FICHA DEL AREBORN SELECCIONADO</div><h2 id="name">Cargando…</h2><p id="bio">Explora el visor y elige el Areborn que te acompañará en la partida.</p></section>
 <div class="controls">
@@ -69,7 +69,7 @@ const opaloAnimationMap=[
  {label:'Dance',clip:'Dance_Loop'},
  {label:'Death',clip:'Death'}
 ];
-const base='./assets/league-of-legacy/characters/';
+const base='./assets/Geffenite/characters/';
 const sceneHost=document.getElementById('scene'),loading=document.getElementById('loading');
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x19345f,18,48);
 const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);camera.position.set(0,2.5,8);
@@ -125,7 +125,7 @@ async function selectCharacter(name){
   updatePreselectButton();
   document.querySelectorAll('#characterMenu button').forEach(b=>b.classList.toggle('active',b.dataset.name===name));
   mapButton.disabled=false;
-  sessionStorage.setItem('leagueOfLegacyAreborn',selected);
+  sessionStorage.setItem('geffeniteAreborn',selected);sessionStorage.setItem('leagueOfLegacyAreborn',selected);
  }catch(err){
   console.error('Error cargando Areborn:',name,err);
   selected=previous;
@@ -151,8 +151,8 @@ document.getElementById('characterBtn').addEventListener('click',()=>{charMenu.c
 document.getElementById('animationBtn').addEventListener('click',()=>{document.getElementById('animationMenu').classList.toggle('open');charMenu.classList.remove('open')});
 const modal=document.getElementById('modal');document.getElementById('map').addEventListener('click',()=>{document.getElementById('modalTitle').textContent='¿Confirmas este Areborn?';document.getElementById('modalText').textContent='Has seleccionado a '+selected+'. ¿Quieres confirmar este personaje y entrar a MP para seleccionar un mundo?';modal.classList.add('open')});
 document.getElementById('cancel').addEventListener('click',()=>{modal.classList.remove('open');pendingModalAction=null;document.getElementById('confirm').textContent='SÍ, CONFIRMAR';document.getElementById('cancel').textContent='NO, VOLVER'});
-document.getElementById('confirm').addEventListener('click',()=>{if(pendingModalAction){const action=pendingModalAction;pendingModalAction=null;modal.classList.remove('open');document.getElementById('confirm').textContent='SÍ, CONFIRMAR';document.getElementById('cancel').textContent='NO, VOLVER';action();return}if(!selected)return;sessionStorage.setItem('leagueOfLegacyAreborn',selected);location.href='./assets/league-of-legacy/references/mp.html'});
-document.getElementById('home').addEventListener('click',()=>location.href='./assets/league-of-legacy/references/New_MainMenu.html');
+document.getElementById('confirm').addEventListener('click',()=>{if(pendingModalAction){const action=pendingModalAction;pendingModalAction=null;modal.classList.remove('open');document.getElementById('confirm').textContent='SÍ, CONFIRMAR';document.getElementById('cancel').textContent='NO, VOLVER';action();return}if(!selected)return;sessionStorage.setItem('leagueOfLegacyAreborn',selected);location.href='./assets/Geffenite/references/mp.html'});
+document.getElementById('home').addEventListener('click',()=>location.href='./assets/Geffenite/references/New_MainMenu.html');
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(mixer)mixer.update(dt);controls.update();renderer.render(scene,camera)}
 const clock=new THREE.Clock();
