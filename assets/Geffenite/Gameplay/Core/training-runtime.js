@@ -136,17 +136,17 @@ function triggerAttack(kind) {
   }
   const core=new THREE.Mesh(new THREE.SphereGeometry(config.radius*0.36,16,12),addMaterial(secondary,0.9));
   core.position.set(0,0,-0.12);root.add(core);
-  const shards=[],crystal=["frost-tide","prismatic-crystal"].includes(magic.motif),petal=magic.motif==="faerie-bloom";
+  const shards=[],crystal=["frost-tide","prismatic-crystal"].includes(magic.motif),petal=magic.motif==="faerie-bloom",flame=magic.motif==="foxfire";
   for(let i=0;i<config.count;i++){
     const angle=(i/config.count)*Math.PI*2,spread=config.radius*(0.55+Math.random()*0.8);
-    const geo=crystal?new THREE.OctahedronGeometry(0.09+Math.random()*0.11):petal?new THREE.TetrahedronGeometry(0.08+Math.random()*0.1):new THREE.SphereGeometry(0.045+Math.random()*0.07,7,6);
+    const geo=crystal?new THREE.OctahedronGeometry(0.09+Math.random()*0.11):petal?new THREE.TetrahedronGeometry(0.08+Math.random()*0.1):flame?new THREE.ConeGeometry(0.07+Math.random()*0.08,0.22+Math.random()*0.2,6):new THREE.SphereGeometry(0.045+Math.random()*0.07,7,6);
     const shard=new THREE.Mesh(geo,addMaterial(i%3===0?secondary:primary,0.95));
     shard.position.set(Math.cos(angle)*spread,(Math.random()-0.5)*1.2,-Math.sin(angle)*spread);
     shard.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);root.add(shard);
     shards.push({mesh:shard,velocity:new THREE.Vector3(Math.cos(angle)*(0.9+Math.random()*1.5),0.5+Math.random()*1.6,-Math.sin(angle)*(0.9+Math.random()*1.5)),spin:(Math.random()-0.5)*7});
   }
   const bolts=[];
-  if(["arcane-runes","cyber-arc","starlight"].includes(magic.motif)||kind==="aggressive"){
+  if(["arcane-runes","cyber-arc","starlight"].includes(magic.motif)){
     for(let b=0;b<(kind==="aggressive"?5:2);b++){
       const pts=[],x=(Math.random()-0.5)*config.radius*1.5,z=-0.2-b*0.08;pts.push(new THREE.Vector3(x,0.2,z));
       for(let n=1;n<6;n++)pts.push(new THREE.Vector3(x+(Math.random()-0.5)*0.65,n*0.32,z-Math.random()*0.18));
