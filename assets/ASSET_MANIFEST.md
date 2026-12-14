@@ -3,13 +3,13 @@
 **Última revisión:** 17 de noviembre de 2026  
 **Regla:** los nombres y mayúsculas/minúsculas son parte de la ruta. No renombrar sin actualizar el código y volver a ejecutar la auditoría.
 
-## 1. League Of Legacy — recursos visuales
+## 1. GEFFENITE — recursos visuales
 
-La estructura visual queda unificada en `assets/league-of-legacy/images/`. Iconos, imágenes e ilustraciones deben guardarse directamente en esa carpeta, sin subcarpetas. No crear directorios `icons/` ni `illustrations/`. Se conservarán nombres descriptivos y extensiones originales. La revisión del 16 de noviembre de 2026 encontró únicamente archivos `.gitkeep` en las tres carpetas anteriores; no había recursos visuales reales que trasladar. Los placeholders de `icons/` e `illustrations/` se retiraron y `images/` queda como único destino.
+La estructura visual queda unificada en `assets/Geffenite/images/`. Iconos, imágenes e ilustraciones deben guardarse directamente en esa carpeta, sin subcarpetas. No crear directorios `icons/` ni `illustrations/`. Se conservarán nombres descriptivos y extensiones originales. La revisión del 16 de noviembre de 2026 encontró únicamente archivos `.gitkeep` en las tres carpetas anteriores; no había recursos visuales reales que trasladar. Los placeholders de `icons/` e `illustrations/` se retiraron y `images/` queda como único destino.
 
-## 2. League Of Legacy — modelos GLB
+## 2. GEFFENITE — modelos GLB
 
-Los ocho archivos existen en GitHub bajo assets/league-of-legacy/characters/. El selector de league-of-legacy.html usa exactamente estos nombres:
+Los ocho archivos existen en GitHub bajo assets/Geffenite/characters/. El selector de league-of-legacy.html usa exactamente estos nombres:
 
 | Archivo | GitHub blob SHA | SHA-256 de origen |
 |---|---|---|
@@ -32,7 +32,7 @@ Los tres archivos existen en assets/videos/ y sus rutas coinciden con launch.htm
 |---|---|---|
 | UNIVERSE LEAGUE (Opening).mp4 | f90c6494af0d8e8ede90f5a4119bf277bbec9d06 | Opening universal compartido |
 | Lyrie Loanding.mp4 | e54746fd888f5816e9ae48c40a54a31ae89539a9 | Carga de The LyrieLife |
-| Loading LOL.mp4 | f279d0e80d782fd72c0e150ff712c8f3d866849b | Carga de League Of Legacy |
+| Loading LOL.mp4 | f279d0e80d782fd72c0e150ff712c8f3d866849b | Carga de GEFFENITE |
 
 ## 4. The LyrieLife — mundos fuente
 
@@ -63,7 +63,7 @@ Los SHA-256 de esta sección identifican los originales de Library. No se recalc
 
 ## 6. Archivos propietarios y fuente
 
-Los formatos .package, .world, .layer, .blueprint, .bpi y .ts4script deben conservarse en su formato original. No convertirlos a GLB ni mezclarlos con los personajes de League Of Legacy.
+Los formatos .package, .world, .layer, .blueprint, .bpi y .ts4script deben conservarse en su formato original. No convertirlos a GLB ni mezclarlos con los personajes de GEFFENITE.
 
 El archivo fuente comprimido de The LyrieLife se menciona en documentación anterior, pero su ubicación y disponibilidad deben volver a confirmarse antes de considerarlo archivado o respaldado.
 
@@ -82,15 +82,15 @@ Los cuatro JPG siguientes se encontraron en sus carpetas finales y están regist
 |---|---|---:|---|
 | The LyrieLife ICON | `assets/The-LyrieLife/images/The LyrieLife (ICON).jpg` | 444000 bytes | `13244858bcffd5785238fa6a4cf246aaac753f6b` |
 | The LyrieLife Poster | `assets/The-LyrieLife/images/The LyrieLife (Poster).jpg` | 101076 bytes | `4e15439728a1e71dc19c9ab11d831cdf452e35e5` |
-| League Of Legacy ICON | `assets/league-of-legacy/images/League Of Legacy (ICON).jpg` | 121194 bytes | `8a5e746d6c8ed2c560493a799b8e1951d53a8058` |
-| League Of Legacy Poster | `assets/league-of-legacy/images/League Of Legacy (Poster).jpg` | 125419 bytes | `11309539dd8ba6059760476850b91c74dde1ffea` |
+| GEFFENITE ICON | `assets/Geffenite/images/GEFFENITE (ICON).jpg` | 121194 bytes | `8a5e746d6c8ed2c560493a799b8e1951d53a8058` |
+| GEFFENITE Poster | `assets/Geffenite/images/GEFFENITE (Poster).jpg` | 125419 bytes | `11309539dd8ba6059760476850b91c74dde1ffea` |
 
-Los nombres se normalizaron en Git conservando exactamente los mismos blobs binarios: `The LyrieLife (Poster).jpg` y `League Of Legacy (Poster).jpg`.
+Los nombres se normalizaron en Git conservando exactamente los mismos blobs binarios: `The LyrieLife (Poster).jpg` y `GEFFENITE (Poster).jpg`.
 
 
-## 9. League Of Legacy — archivos de mapa incorporados
+## 9. GEFFENITE — archivos de mapa incorporados
 
-La revisión del árbol de GitHub detectó **421 archivos** en `assets/league-of-legacy/Map/`, con un tamaño publicado agregado de aproximadamente **664.6 MB (633.8 MiB)**:
+La revisión del árbol de GitHub detectó **421 archivos** en `assets/Geffenite/Map/`, con un tamaño publicado agregado de aproximadamente **664.6 MB (633.8 MiB)**:
 
 | Formato | Cantidad | Uso identificado |
 |---|---:|---|
@@ -164,14 +164,14 @@ Los cuatro JPG se mantienen en sus carpetas originales. Pinkie Star es el juego 
 
 Se corrigió el nombre de carpeta `IU` a `UI`. Los prototipos se conservaron íntegros y se movieron sin convertir su contenido. No se conectaron automáticamente a la navegación activa porque todavía son referencias independientes.
 
-### League Of Legacy — referencia de interfaz
+### GEFFENITE — referencia de interfaz
 
 | Recurso | Ruta organizada | Clasificación |
 |---|---|---|
-| Home de League of Legends | `assets/league-of-legacy/references/league-client-home-reference.html` | Referencia visual externa; no es la pantalla Home propia de League Of Legacy |
-| Texto de referencia | `assets/league-of-legacy/references/league-client-home-reference-notes.md` | Texto auxiliar asociado |
+| Home de League of Legends | `assets/Geffenite/references/league-client-home-reference.html` | Referencia visual externa; no es la pantalla Home propia de GEFFENITE |
+| Texto de referencia | `assets/Geffenite/references/league-client-home-reference-notes.md` | Texto auxiliar asociado |
 
-Se separó de una carpeta `home/` para evitar confundir una referencia de League of Legends con una pantalla original y funcional de League Of Legacy. No se conectó al juego ni se asumió permiso para reutilizar recursos protegidos.
+Se separó de una carpeta `home/` para evitar confundir una referencia de League of Legends con una pantalla original y funcional de GEFFENITE. No se conectó al juego ni se asumió permiso para reutilizar recursos protegidos.
 
 ## 14. Criterio de organización
 
@@ -207,9 +207,9 @@ El conjunto ocupa 194,984,286 bytes (aprox. 186 MiB). Kataleya.world y Kariskio.
 
 ## 16. Revisión cruzada de rutas e integración — 17 de noviembre de 2026
 
-- Se confirmó en el árbol recursivo de GitHub que `assets/league-of-legacy/Map/` contiene 421 archivos (633.82 MiB); el valor 411 de un borrador anterior era obsoleto.
+- Se confirmó en el árbol recursivo de GitHub que `assets/Geffenite/Map/` contiene 421 archivos (633.82 MiB); el valor 411 de un borrador anterior era obsoleto.
 - Los cuatro archivos `.world` están en subcarpetas: `Worlds/kataleya/`, `Worlds/kariskio/`, `Worlds/solnang/` y `Worlds/abandoned-island/`. No se mueven ni se convierten.
-- El selector de League Of Legacy incluye los ocho modelos GLB publicados.
+- El selector de GEFFENITE incluye los ocho modelos GLB publicados.
 - Pinkie Star está conectado al catálogo gratuito. Se actualizó la persistencia para usar `pinkie-star` y migrar lecturas de `pixxy-up`.
 - CAL/CUL usa la ruta canónica `assets/The-LyrieLife/CAL-CUL/models/`; sus modelos GLB masculino y femenino siguen pendientes de recibir y validar sus fuentes.
 - Los tres vídeos MP4 están publicados en `assets/videos/` y `launch.html` usa los nombres exactos actuales.
@@ -249,7 +249,7 @@ La documentación describe una experiencia 2D autónoma con contenido visual inc
 - Se mantienen los directorios existentes `Docs/Gameplay/Images` de GellyShow y `docs/gameplay/images` de Geffenite; no se cambian mayúsculas de carpetas ni nombres.
 - Los dos archivos `(Postel).jpg` conservan su ortografía original para evitar romper rutas.
 - Los DOCX de Geffenite se registran por nombre, tamaño y Git blob SHA. La lectura binaria de esos documentos no estuvo disponible mediante la vista de texto; no se certifica aquí su contenido interno.
-- No se mezclan estos proyectos con The LyrieLife, CAL/CUL, League Of Legacy, Pinkie Star ni Jaque Matte.
+- No se mezclan estos proyectos con The LyrieLife, CAL/CUL, GEFFENITE, Pinkie Star ni Jaque Matte.
 
 
 ## 18. Nuevos juegos y plataforma — revisión 17 de noviembre de 2026
@@ -287,13 +287,13 @@ El acceso directo se enlazó dentro del bloque de Starship Plus Pro visible para
 - Geffen: Monopoly y Club de Cartas aparecen en el panel **Gratis · Demo** del catálogo.
 - Ambos utilizan el flujo existente **Catálogo → Instalar → Juegos instalados → PLAY**. El temporizador de 60 segundos simula el registro en la biblioteca local por cuenta; no descarga un paquete.
 - El botón **Abrir Starship Plus** está dentro del bloque de beneficios para miembros.
-- Se conservan nombres, extensiones y directorios originales. No se mezclan con Geffenite, GellyShow, The LyrieLife, CAL/CUL ni League Of Legacy.
+- Se conservan nombres, extensiones y directorios originales. No se mezclan con Geffenite, GellyShow, The LyrieLife, CAL/CUL ni GEFFENITE.
 - QA visual/interactivo en navegador queda pendiente; la conexión de rutas no demuestra que todas las mecánicas estén probadas.
 
 
-## 5. League Of Legacy — primer prototipo de gameplay
+## 5. GEFFENITE — primer prototipo de gameplay
 
-El primer prototipo local de Entrenamiento se encuentra en `assets/league-of-legacy/Gameplay/`:
+El primer prototipo local de Entrenamiento se encuentra en `assets/Geffenite/Gameplay/`:
 
 | Archivo | Función |
 |---|---|
@@ -305,9 +305,9 @@ El primer prototipo local de Entrenamiento se encuentra en `assets/league-of-leg
 La arena greybox es geometría de prueba creada para este prototipo; no reutiliza el GLB de Training cuyo estado de licencia sigue sin verificarse. Esta primera versión no incluye todavía colisiones físicas con obstáculos, animaciones verificadas, combate, guardado ni multijugador. El modelo de Charlotte debe probarse en navegador servido por HTTP/HTTPS.
 
 
-## 12. League Of Legacy — fichas de animación por personaje
+## 12. GEFFENITE — fichas de animación por personaje
 
-Se añadió `Gameplay/Player/character-roster.js` como catálogo de configuraciones de personaje para el prototipo Training. Incluye Charlotte, Emma, Bella, Stella y Aquamarine. El selector de personaje carga el GLB correspondiente desde `assets/league-of-legacy/characters/`, y el controlador toma de esa ficha los nombres de clips de locomoción, salto, ataques, reposo, victoria y muerte.
+Se añadió `Gameplay/Player/character-roster.js` como catálogo de configuraciones de personaje para el prototipo Training. Incluye Charlotte, Emma, Bella, Stella y Aquamarine. El selector de personaje carga el GLB correspondiente desde `assets/Geffenite/characters/`, y el controlador toma de esa ficha los nombres de clips de locomoción, salto, ataques, reposo, victoria y muerte.
 
 | Personaje | Modelo | Notas |
 |---|---|---|
@@ -320,7 +320,7 @@ Se añadió `Gameplay/Player/character-roster.js` como catálogo de configuracio
 **Estado:** fichas y selector integrados en el código. La existencia exacta de cada clip dentro de cada GLB y su reproducción correcta todavía requieren prueba en navegador; los nombres se conservan literalmente y no se consideran verificados por estar registrados.
 
 
-## 19. League Of Legacy — Arthur en Training
+## 19. GEFFENITE — Arthur en Training
 
 Se incorpora `Arthur.glb` al catálogo de Training y se registra su ficha en `Gameplay/Player/character-roster.js`.
 
@@ -340,7 +340,7 @@ Se incorpora `Arthur.glb` al catálogo de Training y se registra su ficha en `Ga
 Arthur utiliza el mismo clip `Run` al caminar y correr; SHIFT cambia la velocidad del desplazamiento, no el clip. La ficha y el selector están integrados; la reproducción de los clips requiere validación en navegador.
 
 
-## 20. League Of Legacy — Optopool en Training
+## 20. GEFFENITE — Optopool en Training
 
 Se incorpora `Optopool.glb` al selector de Training y su ficha queda registrada en `Gameplay/Player/character-roster.js`.
 

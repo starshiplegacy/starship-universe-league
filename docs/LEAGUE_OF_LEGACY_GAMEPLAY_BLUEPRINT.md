@@ -1,4 +1,4 @@
-# League Of Legacy — Gameplay Foundation Blueprint
+# GEFFENITE — Gameplay Foundation Blueprint
 
 **Revision:** 18 November 2026  
 **Repository:** `starshiplegacy/starship-universe-league` · `main`  
@@ -6,9 +6,9 @@
 
 ## 1. Current project boundary
 
-League Of Legacy is the game under development. Its active entry points are:
+GEFFENITE is the game under development. Its active entry points are:
 
-- `league-of-legacy.html` → redirects to `assets/league-of-legacy/references/New_MainMenu.html`.
+- `league-of-legacy.html` → redirects to `assets/Geffenite/references/New_MainMenu.html`.
 - The main menu's JUGAR action → `game-modes.html`.
 - `game-modes.html` → reads `map-registry.js` and resolves the selected mode/map.
 
@@ -20,23 +20,23 @@ Keep the existing paths unchanged during this preparation pass:
 
 | Existing path | Classification | Handling |
 |---|---|---|
-| `assets/league-of-legacy/characters/*.glb` | Primary 3D character assets | Canonical runtime candidates; inspect scale, orientation, materials, rig and animations before gameplay integration |
-| `assets/league-of-legacy/characters/*.js` | Legacy/alternate character payloads | Preserve; compare provenance and content with GLB before deciding whether they are still needed |
-| `assets/league-of-legacy/Map/For Training/` | Training map source | Candidate for first gameplay slice; rights and technical validation are still required |
-| `assets/league-of-legacy/Map/Versus/` | Versus map source assets | Keep isolated by player-count mode; rights review required |
-| `assets/league-of-legacy/Map/For BAttle Royale & De Clasificatoria/` | Shared Battle Royale/Ranked map source | Preserve source files; blocked until written rights clearance or replacement |
-| `assets/league-of-legacy/images/` | Game identity | Icon and poster; not gameplay textures |
-| `assets/league-of-legacy/references/` | Reference and legacy UI | Design/reference only unless explicitly reviewed and integrated |
+| `assets/Geffenite/characters/*.glb` | Primary 3D character assets | Canonical runtime candidates; inspect scale, orientation, materials, rig and animations before gameplay integration |
+| `assets/Geffenite/characters/*.js` | Legacy/alternate character payloads | Preserve; compare provenance and content with GLB before deciding whether they are still needed |
+| `assets/Geffenite/Map/For Training/` | Training map source | Candidate for first gameplay slice; rights and technical validation are still required |
+| `assets/Geffenite/Map/Versus/` | Versus map source assets | Keep isolated by player-count mode; rights review required |
+| `assets/Geffenite/Map/For BAttle Royale & De Clasificatoria/` | Shared Battle Royale/Ranked map source | Preserve source files; blocked until written rights clearance or replacement |
+| `assets/Geffenite/images/` | Game identity | Icon and poster; not gameplay textures |
+| `assets/Geffenite/references/` | Reference and legacy UI | Design/reference only unless explicitly reviewed and integrated |
 | `assets/videos/Loading LOL.mp4` | Shared launch media | Keep in shared videos; do not move into the game asset folder |
 
 Do not rename source files, flatten texture folders, duplicate large binaries, or replace one mode's map with another mode's asset just to make a preview load.
 
 ## 3. Proposed gameplay code layout
 
-When implementation begins, new League Of Legacy runtime code should be isolated under `assets/league-of-legacy/Gameplay/` and grouped by responsibility:
+When implementation begins, new GEFFENITE runtime code should be isolated under `assets/Geffenite/Gameplay/` and grouped by responsibility:
 
 ```text
-assets/league-of-legacy/
+assets/Geffenite/
 ├── characters/              # original character models and legacy payloads
 ├── Map/                     # original map packages, textures and source files
 ├── images/                  # game icon and poster
@@ -76,7 +76,7 @@ Required sequence:
 
 - Battle Royale and De Clasificatoria share a map assignment but have separate ruleset IDs and must retain independent rules.
 - Versus 1 to 3 and Versus 4 to 5 keep their own map and rules configuration.
-- The LyrieLife, CAL/CUL, Geffenite, GellyShow, Pinkie Star, Jaque Matte and other experiences are not League Of Legacy gameplay assets.
+- The LyrieLife, CAL/CUL, Geffenite, GellyShow, Pinkie Star, Jaque Matte and other experiences are not GEFFENITE gameplay assets.
 - The account, Universe Pay, portal and Supabase modules are platform services, not game simulation code.
 
 ## 6. Gates before implementation or release

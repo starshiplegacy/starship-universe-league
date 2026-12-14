@@ -14,12 +14,12 @@ Todos los juegos entran por el mismo lanzador. El video **UNIVERSE LEAGUE (Openi
 
 ## Flujos
 - **The LyrieLife:** Panel → INICIAR → logo → Opening universal → `Lyrie Loanding.mp4` → menú de The LyrieLife.
-- **League Of Legacy:** Panel → INICIAR → logo → Opening universal → `Loading LOL.mp4` → `league-of-legacy.html`.
+- **GEFFENITE:** Panel → INICIAR → logo → Opening universal → `Loading LOL.mp4` → `league-of-legacy.html`.
 
 ## Inventario y ubicación de archivos
 
-### League Of Legacy
-Los ocho modelos GLB pertenecen al conjunto de personajes de League Of Legacy y están publicados en `assets/league-of-legacy/characters/`. El selector de `league-of-legacy.html` incluye los ocho nombres:
+### GEFFENITE
+Los ocho modelos GLB pertenecen al conjunto de personajes de GEFFENITE y están publicados en `assets/Geffenite/characters/`. El selector de `league-of-legacy.html` incluye los ocho nombres:
 
 | Archivo | Contenido verificado | Requiere conversión |
 |---|---|---|
@@ -41,19 +41,19 @@ Documentación previa describe un archivo fuente `The LyreLife (Para HTML).tar.g
 - Contenido de juego `.package`, `.layer`, `.world`, `.blueprint`, `.bpi` y `.ts4script`.
 - Documentos PDF y DOCX de referencia.
 
-La disponibilidad actual de ese paquete no está confirmada en Library ni en el árbol de GitHub; no afirmar que está respaldado ni convertirlo en requisito del repositorio. Si se localiza, se conserva como archivo fuente. No convertir los formatos propietarios del juego (`.package`, `.world`, `.layer`, etc.) a GLB o a imágenes: no son modelos 3D intercambiables y convertirlos dañaría su función. Los modelos GLB de League Of Legacy nunca se mezclan con CUL_CAS.
+La disponibilidad actual de ese paquete no está confirmada en Library ni en el árbol de GitHub; no afirmar que está respaldado ni convertirlo en requisito del repositorio. Si se localiza, se conserva como archivo fuente. No convertir los formatos propietarios del juego (`.package`, `.world`, `.layer`, etc.) a GLB o a imágenes: no son modelos 3D intercambiables y convertirlos dañaría su función. Los modelos GLB de GEFFENITE nunca se mezclan con CUL_CAS.
 
 ### Vídeos
 Los originales son MP4 y deben copiarse sin renombrar ni recodificar a `assets/videos/`:
 - `UNIVERSE LEAGUE (Opening).mp4` — compartido.
 - `Lyrie Loanding.mp4` — The LyrieLife.
-- `Loading LOL.mp4` — League Of Legacy.
+- `Loading LOL.mp4` — GEFFENITE.
 
 ## Estado de implementación
 - [x] Lanzador universal y secuencia de reproducción.
 - [x] Panel INICIAR de The LyrieLife conectado.
-- [x] Panel INICIAR de League Of Legacy conectado.
-- [x] Menú 3D de League Of Legacy con selector de los ocho personajes.
+- [x] Panel INICIAR de GEFFENITE conectado.
+- [x] Menú 3D de GEFFENITE con selector de los ocho personajes.
 - [x] Compatibilidad del visor con Meshopt y Draco.
 - [x] Inventario técnico y separación de recursos por juego.
 - [x] Publicar los ocho GLB de personajes y los tres MP4 en sus rutas definitivas de GitHub.

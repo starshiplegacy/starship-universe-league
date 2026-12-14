@@ -49,11 +49,11 @@ La experiencia de The LyrieLife vive en `lyrielife.html`. Su selección de mundo
 
 Los mundos fuente permanecen bajo `assets/The-LyrieLife/Worlds/` en sus formatos originales. La presencia de un archivo `.world` no significa que el motor web ya pueda importarlo: el importador y la validación de cada formato siguen siendo tareas independientes.
 
-### League Of Legacy
+### GEFFENITE
 
-La experiencia vive en `league-of-legacy.html`. El flujo de modos se conecta con `game-modes.html`, y `map-registry.js` mantiene la asignación de modos, mapas y estado de autorización. Los ocho modelos de personaje permanecen en `assets/league-of-legacy/characters/`.
+La experiencia vive en `league-of-legacy.html`. El flujo de modos se conecta con `game-modes.html`, y `map-registry.js` mantiene la asignación de modos, mapas y estado de autorización. Los ocho modelos de personaje permanecen en `assets/Geffenite/characters/`.
 
-Los recursos de mapas conservan sus formatos de origen en `assets/league-of-legacy/Map/`. Un archivo presente no equivale a un mapa integrado, optimizado o listo para partidas.
+Los recursos de mapas conservan sus formatos de origen en `assets/Geffenite/Map/`. Un archivo presente no equivale a un mapa integrado, optimizado o listo para partidas.
 
 ## Experiencias adicionales
 
@@ -94,13 +94,13 @@ Los recursos de mapas conservan sus formatos de origen en `assets/league-of-lega
 - La versión actual es una demostración: catálogo de muestra, reproductor simulado y datos guardados en localStorage. No reproduce vídeos reales ni autentica perfiles contra un backend.
 - La visibilidad del botón en el portal no protege el archivo estático frente a acceso directo. Cualquier estreno privado futuro requiere autorización real del servidor y medios privados.
 
-Estos proyectos mantienen sus propios recursos y no se mezclan con The LyrieLife, CAL/CUL, League Of Legacy, Geffenite, GellyShow, Pinkie Star ni Jaque Matte.
+Estos proyectos mantienen sus propios recursos y no se mezclan con The LyrieLife, CAL/CUL, GEFFENITE, Geffenite, GellyShow, Pinkie Star ni Jaque Matte.
 
 ## Recursos compartidos
 
 - `assets/videos/UNIVERSE LEAGUE (Opening).mp4`: apertura compartida.
 - `assets/videos/Lyrie Loanding.mp4`: vídeo de carga de The LyrieLife.
-- `assets/videos/Loading LOL.mp4`: vídeo de carga de League Of Legacy.
+- `assets/videos/Loading LOL.mp4`: vídeo de carga de GEFFENITE.
 
 Los recursos que sirven a ambos juegos deben permanecer en ubicaciones compartidas. Los recursos específicos se quedan dentro de la carpeta del juego correspondiente.
 
@@ -113,10 +113,10 @@ La auditoría remota de Supabase es opcional y requiere las variables/secrets de
 ## Estado funcional y límites conocidos
 
 - La navegación y los prototipos de interfaz están conectados.
-- El visor de personajes de League Of Legacy carga GLB y muestra las animaciones incluidas en cada archivo.
+- El visor de personajes de GEFFENITE carga GLB y muestra las animaciones incluidas en cada archivo.
 - CAL/CUL está enlazado como módulo, pero no se debe asumir que todas las herramientas de creación o exportación estén terminadas.
 - Los mundos de The LyrieLife aún necesitan un importador real para sus archivos fuente.
-- Los mapas de League Of Legacy están sujetos a verificación técnica y de licencia. Los recursos con derechos no despejados deben seguir bloqueados.
+- Los mapas de GEFFENITE están sujetos a verificación técnica y de licencia. Los recursos con derechos no despejados deben seguir bloqueados.
 - No se debe presentar el proyecto como un multijugador completo: matchmaking, servidor de partidas, sincronización de estado y reglas de combate requieren implementación y pruebas adicionales.
 
 ## Mantenimiento
@@ -132,7 +132,7 @@ La auditoría remota de Supabase es opcional y requiere las variables/secrets de
 
 - `assets/The-LyrieLife/CAL-CUL/Create-A-Lyrie-preview.html`: vista previa independiente de Create A Lyrie. El módulo activo sigue siendo `cal-cul.html`.
 - `assets/The-LyrieLife/UI/`: contiene la vista previa del HUD, sus notas y una referencia del menú principal. No se cargan automáticamente desde el lanzador.
-- `assets/league-of-legacy/references/`: conserva una referencia visual del cliente de League of Legends. No es una pantalla activa de League Of Legacy ni debe tratarse como recurso autorizado para reutilización.
+- `assets/Geffenite/references/`: conserva una referencia visual del cliente de League of Legends. No es una pantalla activa de GEFFENITE ni debe tratarse como recurso autorizado para reutilización.
 - Jaque Matte y Pinkie Star son minijuegos independientes para Astronautas. Pinkie Star es el Mahjong Solitaire antes rotulado provisionalmente como Pixxy Up. La interfaz mantiene `pixxy` como token interno de lanzamiento y los controles `pixxy-*`; las partidas nuevas usan la clave `pinkie-star` y migran la lectura de partidas anteriores `pixxy-up`. Sus imágenes permanecen en `assets/Pinkie-Star/Images/`; el icono está conectado al catálogo y el póster se conserva como recurso de referencia.
 
 Los prototipos y referencias se mantienen separados del código de producción hasta que se revisen, adapten a la identidad de cada juego y se conecten explícitamente. `docs/DOCUMENTATION_INDEX.md` es el índice de navegación documental; los documentos originales `.txt` conservan sus nombres y rutas.
