@@ -64,24 +64,57 @@
     if (!client || !session?.user) return;
     const {data,error} = await client.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
     if (error) throw error;
-    profile = data || {id:session.user.id,first_name:session.user.user_metadata?.first_name || "",last_name:session.user.user_metadata?.last_name || ""};
+    const row = data || {};
+    const displayParts = String(row.display_name || session.user.user_metadata?.full_name || "").trim().split(/\\s+/).filter(Boolean);
+    profile = {
+      ...row,
+      first_name: displayParts.shift() || session.user.user_metadata?.first_name || "",
+      last_name: displayParts.join(" ") || session.user.user_metadata?.last_name || "",
+      public_id: row.username || "",
+      avatar_path: row.avatar_url || null,
+      website: row.social_links?.website || "",
+      instagram: row.social_links?.instagram || "",
+      youtube: row.social_links?.youtube || "",
+      x_profile: row.social_links?.x || row.social_links?.x_profile || "",
+      theme: row.theme || localStorage.getItem("universe-theme") || "light",
+      language: row.language || localStorage.getItem("universe-language") || "es"
+    };
     if (profile.theme && typeof window.applyUniverseTheme === "function") window.applyUniverseTheme(profile.theme);
     if (profile.language && typeof window.applyUniverseLanguage === "function") window.applyUniverseLanguage(profile.language);
     signedAvatarUrl = null;
     if (profile.avatar_path) {
-      const {data: signed,error:signedError} = await client.storage.from("universe-avatars").createSignedUrl(profile.avatar_path,3600);
+      const {data: signed,error:signedError} = await client.storage.from("profile-media").createSignedUrl(profile.avatar_path,3600);
       if (!signedError) signedAvatarUrl = signed?.signedUrl || null;
     }
     renderAvatar(signedAvatarUrl);
   }
   async function saveProfile(fields) {
-    const updates = {...fields, id:session.user.id, updated_at:new Date().toISOString()};
-    if (typeof updates.public_id === "string") updates.public_id = updates.public_id.trim();
+    const updates = {id:session.user.id,updated_at:new Date().toISOString()};
+    const current = profile || {};
+    const has = key => Object.prototype.hasOwnProperty.call(fields,key);
+    if (has("first_name") || has("last_name")) {
+      const first = has("first_name") ? String(fields.first_name || "").trim() : String(current.first_name || "").trim();
+      const last = has("last_name") ? String(fields.last_name || "").trim() : String(current.last_name || "").trim();
+      updates.display_name = [first,last].filter(Boolean).join(" ");
+    }
+    if (has("public_id")) updates.username = String(fields.public_id || "").trim();
+    if (has("bio")) updates.bio = String(fields.bio || "").trim();
+    if (has("avatar_path")) updates.avatar_url = fields.avatar_path || null;
+    if (has("theme")) { updates.theme = fields.theme; localStorage.setItem("universe-theme",fields.theme); }
+    if (has("language")) { updates.language = fields.language; localStorage.setItem("universe-language",fields.language); }
+    if (has("profile_public")) updates.profile_public = Boolean(fields.profile_public);
+    if (["website","instagram","youtube","x_profile"].some(has)) {
+      const social = {...(current.social_links || {})};
+      for (const key of ["website","instagram","youtube","x_profile"]) {
+        if (has(key)) social[key === "x_profile" ? "x" : key] = String(fields[key] || "").trim();
+      }
+      updates.social_links = social;
+    }
     const {error} = await client.from("profiles").upsert(updates,{onConflict:"id"});
     if (error?.code === "23505") throw new Error("Ese ID ya está en uso. Prueba con otro.");
     if (error?.code === "23514") throw new Error("El ID debe tener entre 3 y 24 caracteres y usar solo letras, números, punto, guion o guion bajo.");
     if (error) throw error;
-    profile = {...profile,...updates};
+    profile = {...current,...fields,...updates,public_id:updates.username ?? current.public_id,avatar_path:has("avatar_path")?fields.avatar_path:current.avatar_path};
   }
   async function renderPersonalProfile() {
     const content = $("accountPanelContent");
@@ -92,7 +125,7 @@
     }
     let badges = [];
     try {
-      const {data,error} = await client.from("user_badges").select("badge_key,status,expires_at,assigned_at").eq("user_id",personalUserId).eq("status","active");
+      const {data,error} = await client.from("user_badges").select("badge_key,expires_at,revoked_at").eq("user_id",personalUserId).is("revoked_at",null);
       if (error) throw error;
       badges = (data || []).filter(item => !item.expires_at || new Date(item.expires_at) > new Date());
     } catch(error) {
@@ -150,11 +183,11 @@
     try {
       const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
       const path = session.user.id + "/" + crypto.randomUUID() + "." + ext;
-      const {error:uploadError} = await client.storage.from("universe-avatars").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});
+      const {error:uploadError} = await client.storage.from("profile-media").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});
       if (uploadError) throw uploadError;
       const oldPath = profile?.avatar_path;
       await saveProfile({avatar_path:path});
-      if (oldPath) await client.storage.from("universe-avatars").remove([oldPath]);
+      if (oldPath) await client.storage.from("profile-media").remove([oldPath]);
       await loadProfile();
       renderProfile();
       say("Foto de perfil actualizada.","success");
@@ -167,7 +200,7 @@
     try {
       const oldPath = profile.avatar_path;
       await saveProfile({avatar_path:null});
-      const {error} = await client.storage.from("universe-avatars").remove([oldPath]);
+      const {error} = await client.storage.from("profile-media").remove([oldPath]);
       if (error) throw error;
       await loadProfile(); renderProfile(); say("Foto eliminada.","success");
     } catch (error) { say(error.message || "No se pudo eliminar la foto.","error"); }
