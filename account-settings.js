@@ -65,7 +65,7 @@
     const {data,error} = await client.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
     if (error) throw error;
     const row = data || {};
-    const displayParts = String(row.display_name || session.user.user_metadata?.full_name || "").trim().split(/\\s+/).filter(Boolean);
+    const displayParts = String(row.display_name || session.user.user_metadata?.full_name || "").trim().split(/\s+/).filter(Boolean);
     profile = {
       ...row,
       first_name: displayParts.shift() || session.user.user_metadata?.first_name || "",
@@ -83,7 +83,7 @@
     if (profile.language && typeof window.applyUniverseLanguage === "function") window.applyUniverseLanguage(profile.language);
     signedAvatarUrl = null;
     if (profile.avatar_path) {
-      if (/^https?:\\/\\//i.test(profile.avatar_path)) signedAvatarUrl = profile.avatar_path;
+      if (/^https?:\/\//i.test(profile.avatar_path)) signedAvatarUrl = profile.avatar_path;
       else {
         const {data: signed,error:signedError} = await client.storage.from("profile-media").createSignedUrl(profile.avatar_path,3600);
         if (!signedError) signedAvatarUrl = signed?.signedUrl || null;
