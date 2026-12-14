@@ -415,5 +415,30 @@
   <script src="./gallery.js"></script>
   <script src="./save-system.js"></script>
   <script src="./games.js"></script>
+  <script id="universeleague-parent-route-bridge">
+  (() => {
+    if (window.parent === window) return;
+    const notify = (value) => {
+      window.parent.postMessage({type:'STARSHIP_UNIVERSELEAGUE_ROUTE',route:value || ''},location.origin);
+    };
+    const syncFromHash = () => {
+      const parts = (window.location.hash || '').replace(/^#/, '').split('#');
+      if (parts[0] === 'game' && parts[1]) {
+        let id = '';
+        try { id = decodeURIComponent(parts[1]); } catch (_) { return; }
+        const opener = [...document.querySelectorAll('[data-open-game]')].find(node => node.getAttribute('data-open-game') === id);
+        if (opener && !document.getElementById('gameDialog')?.open) opener.click();
+      }
+    };
+    document.addEventListener('click', event => {
+      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+      const opener = target?.closest('[data-open-game]');
+      if (opener) notify('game#' + encodeURIComponent(opener.getAttribute('data-open-game')));
+      if (target?.closest('#gameDialogClose')) notify('');
+    });
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  })();
+  </script>
 </body>
 </html>
