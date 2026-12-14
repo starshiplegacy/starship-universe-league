@@ -125,17 +125,14 @@ See [ENGINEERING_AUDIT.md](ENGINEERING_AUDIT.md) for the full map inventory, rig
 Every catalog game, including free/demo titles, must follow **Store/Catalog → Download/Install → Installed Games → Play**. Free access removes the payment step, not installation. Jaque Matte, Pinkie Star, and GellyShow are included in this flow; Geffenite retains its active VIP entitlement gate. The current 60-second installation progress is a demo simulation that registers the game in the account-keyed browser library; it does not download a native package or synchronize installs across devices.
 
 
-## Universe Pay / Starship Plus member benefits (2026-11-17)
+## Product separation — 2026-12-14
 
-The header Universe Pay action opens the membership and benefits panel without requiring login to read it. Baby-Star, Young-Moon, and Exoplanet members are described as receiving Starship Plus early premieres before the official YouTube release and Starship Plus Pro access. Young-Moon and Exoplanet are VIP tiers with VIP game/beta access and a 50% discount on eligible purchases (illustrative example: US$10 → US$5). The early-premiere area is gated by the active membership/plan returned by `starship-entitlements`.
-
-Payment processing and purchase checkout are not integrated, so the 50% discount is currently a displayed membership benefit, not an applied transaction price. No Starship Plus Pro destination URL or private premiere video links have been supplied; those integrations remain pending and the page shows a clear empty state rather than fabricated releases or destinations.
+STARSHIP Plus is no longer part of the STARSHIP UNIVERSE LEAGUE portal or its Universe Pay membership benefits. Its standalone interface and feature guide were moved to `starshiplegacy/starship-legacy-platform/apps/public/starshipplus/`. The TV shortcut in GeffenWeverse opens the independent STARSHIP Plus route; the gamepad shortcut remains assigned to Universe League. The current Plus player remains a demo and does not provide real video playback or account synchronization.
 
 
 ## New game and platform integration (2026-11-17)
 
 - **Geffen: Monopoly** and **Club de Cartas** are registered in the free/demo catalog and the account library. Their Play actions open their standalone HTML files. The install timer remains a 60-second local simulation, not a package download.
-- **Starship Plus** is linked from the member benefits section. The current page is a UI prototype: its catalog uses sample titles, the player is simulated, and profile/favorites/progress/settings live only in localStorage.
 - Do not claim online play, real video playback, account synchronization, checkout, or private premieres until the relevant backend and media pipelines are implemented and tested.
 - Member-only button visibility is not a security boundary for static files. Private content must be protected by server-side entitlement checks and private/expiring media URLs.
-- Browser QA remains required for each game and the Starship Plus responsive layout.
+- Browser QA remains required for each game.
