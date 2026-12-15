@@ -7,6 +7,8 @@ export class ThirdPersonCamera {
     this.target = target;
     this.yaw = 0;
     this.pitch = 0.22;
+    this.targetYaw = 0;
+    this.targetPitch = 0.22;
     this.distance = 7.5;
     this.mode = "third";
     this.minDistance = 3.5;
@@ -16,8 +18,8 @@ export class ThirdPersonCamera {
     this.desiredPosition = new THREE.Vector3();
     this._onMouseMove = event => {
       if (document.pointerLockElement !== this.canvas) return;
-      this.yaw -= event.movementX * 0.0025;
-      this.pitch = THREE.MathUtils.clamp(this.pitch - event.movementY * 0.0018, -0.15, 0.8);
+      this.targetYaw -= event.movementX * 0.0025;
+      this.targetPitch = THREE.MathUtils.clamp(this.targetPitch - event.movementY * 0.0018, -0.15, 0.8);
     };
     this._touchPointerId = null;
     this._lastTouch = null;
@@ -32,8 +34,8 @@ export class ThirdPersonCamera {
       if (event.pointerType !== "touch" || event.pointerId !== this._touchPointerId || !this._lastTouch) return;
       const dx = event.clientX - this._lastTouch.x;
       const dy = event.clientY - this._lastTouch.y;
-      this.yaw -= dx * 0.006;
-      this.pitch = THREE.MathUtils.clamp(this.pitch - dy * 0.004, -0.15, 0.8);
+      this.targetYaw -= dx * 0.0048;
+      this.targetPitch = THREE.MathUtils.clamp(this.targetPitch - dy * 0.0032, -0.15, 0.8);
       this._lastTouch = {x:event.clientX,y:event.clientY};
       event.preventDefault();
     };
@@ -52,8 +54,8 @@ export class ThirdPersonCamera {
       if (key === "z") this.zoom(-0.8);
       if (key === "x") this.zoom(0.8);
       // Rotate the camera around the character; never rotate the character itself.
-      if (event.code === "Comma") this.yaw -= 0.08;
-      if (event.code === "Period") this.yaw += 0.08;
+      if (event.code === "Comma") this.targetYaw -= 0.08;
+      if (event.code === "Period") this.targetYaw += 0.08;
     };
     this._onContext = event => event.preventDefault();
     window.addEventListener("mousemove", this._onMouseMove);
@@ -99,7 +101,10 @@ export class ThirdPersonCamera {
         p.z + Math.cos(this.yaw) * horizontal
       );
     }
-    this.camera.position.lerp(this.desiredPosition, 1 - Math.exp(-8 * delta));
+    const yawDelta=Math.atan2(Math.sin(this.targetYaw-this.yaw),Math.cos(this.targetYaw-this.yaw));
+    this.yaw+=yawDelta*(1-Math.exp(-13*delta));
+    this.pitch=THREE.MathUtils.lerp(this.pitch,this.targetPitch,1-Math.exp(-13*delta));
+    this.camera.position.lerp(this.desiredPosition, 1 - Math.exp(-7.5 * delta));
     this.camera.lookAt(this.lookTarget);
   }
 
