@@ -33,6 +33,8 @@ export class PlayerController {
     this.forward = new THREE.Vector3();
     this.right = new THREE.Vector3();
     this.move = new THREE.Vector3();
+    this.moveVelocity = new THREE.Vector3();
+    this.moveTarget = new THREE.Vector3();
     this._onKeyDown = event => {
       const key = event.key.toLowerCase();
       const physicalKey = event.code === "Comma" ? "comma" : event.code === "Period" ? "period" : key;
@@ -46,6 +48,7 @@ export class PlayerController {
     };
     window.addEventListener("keydown", this._onKeyDown);
     window.addEventListener("keyup", this._onKeyUp);
+    window.addEventListener("blur", () => { this.keys.clear(); this.touchKeys.clear(); });
   }
 
   async load(characterId = this.characterId) {
@@ -143,8 +146,9 @@ export class PlayerController {
   }
 
   setTouchKey(key, pressed) {
-    if (pressed) this.touchKeys.add(key);
-    else this.touchKeys.delete(key);
+    const mappedKey = key === "sprint" ? "shift" : key;
+    if (pressed) this.touchKeys.add(mappedKey);
+    else this.touchKeys.delete(mappedKey);
   }
 
   isDown(...keys) {
@@ -160,15 +164,18 @@ export class PlayerController {
     this.move.set(0,0,0).addScaledVector(this.forward, forwardInput).addScaledVector(this.right, sideInput);
     if (this.move.lengthSq() > 1) this.move.normalize();
     const speed = this.isDown("shift") ? RUN_SPEED : WALK_SPEED;
-    this.root.position.addScaledVector(this.move, speed * delta);
+    this.moveTarget.copy(this.move).multiplyScalar(speed);
+    const response = this.moveTarget.lengthSq() > 0.001 ? 13 : 18;
+    this.moveVelocity.lerp(this.moveTarget, 1 - Math.exp(-response * delta));
+    this.root.position.addScaledVector(this.moveVelocity, delta);
     this.root.position.x = THREE.MathUtils.clamp(this.root.position.x, -ARENA_LIMIT, ARENA_LIMIT);
     this.root.position.z = THREE.MathUtils.clamp(this.root.position.z, -ARENA_LIMIT, ARENA_LIMIT);
 
-    // The selected character turns smoothly toward movement; camera yaw stays independent.
-    if (this.move.lengthSq() > 0.0001) {
-      const targetHeading = Math.atan2(this.move.x, this.move.z);
+    // Character facing follows the eased velocity instead of snapping between directions.
+    if (this.moveVelocity.lengthSq() > 0.025) {
+      const targetHeading = Math.atan2(this.moveVelocity.x, this.moveVelocity.z);
       const angleDifference = Math.atan2(Math.sin(targetHeading - this.root.rotation.y), Math.cos(targetHeading - this.root.rotation.y));
-      this.root.rotation.y += angleDifference * Math.min(1, TURN_SPEED * delta);
+      this.root.rotation.y += angleDifference * (1 - Math.exp(-TURN_SPEED * 3.2 * delta));
     }
     if (this.isDown(" ","jump") && this.grounded) {
       this.velocityY = JUMP_SPEED;
@@ -184,7 +191,7 @@ export class PlayerController {
     }
     // Keep the desired base pose updated even while a temporary animation is playing.
     // When that clip ends, the controller can return to the correct state (idle/walk/run).
-    const moving = this.move.lengthSq() > 0.0001;
+    const moving = this.moveVelocity.lengthSq() > 0.16;
     this.updateLocomotion(moving ? (this.isDown("shift") ? "run" : "walk") : "idle");
     this.mixer?.update(delta);
   }
@@ -193,12 +200,15 @@ export class PlayerController {
     this.root.position.set(0,0,8);
     this.root.rotation.set(0,0,0);
     this.velocityY = 0;
+    this.moveVelocity.set(0,0,0);
+    this.moveTarget.set(0,0,0);
     this.grounded = true;
   }
 
   dispose() {
     window.removeEventListener("keydown", this._onKeyDown);
     window.removeEventListener("keyup", this._onKeyUp);
+    this.keys.clear();this.touchKeys.clear();
     this.scene.remove(this.root);
   }
 }
